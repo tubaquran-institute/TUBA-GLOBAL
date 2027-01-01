@@ -317,7 +317,6 @@
     </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js"></script>
   <script src="auth-utils.js"></script>
   <script src="syllabus-data.js"></script>
@@ -1023,10 +1022,14 @@
       });
 
       listEl.querySelectorAll("[data-stu-status]").forEach((sel) => {
-        sel.addEventListener("change", () => {
+        sel.addEventListener("change", async () => {
           const allItems = getAdmissions();
-          allItems[Number(sel.dataset.stuStatus)].status = sel.value;
+          const idx = Number(sel.dataset.stuStatus);
+          allItems[idx].status = sel.value;
           localStorage.setItem(ADMISSIONS_KEY, JSON.stringify(allItems));
+          if (window.TUBA_DB && typeof window.TUBA_DB.pushAdmission === "function") {
+            await window.TUBA_DB.pushAdmission(allItems[idx]);
+          }
           renderDashboard(tutor);
         });
       });
@@ -1111,7 +1114,7 @@
       });
 
       listEl.querySelectorAll("[data-save-note]").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           const idx = Number(btn.dataset.saveNote);
           const noteEl = listEl.querySelector(`[data-stu-note="${idx}"]`);
           const meetEl = listEl.querySelector(`[data-stu-meet="${idx}"]`);
@@ -1127,6 +1130,9 @@
             allItems[idx].meetUpdatedAt = "";
           }
           localStorage.setItem(ADMISSIONS_KEY, JSON.stringify(allItems));
+          if (window.TUBA_DB && typeof window.TUBA_DB.pushAdmission === "function") {
+            await window.TUBA_DB.pushAdmission(allItems[idx]);
+          }
           renderDashboard(tutor);
         });
       });
@@ -1147,13 +1153,16 @@
 
     let pendingAuthTutor = null;
 
-    function updateTutorRecord(tutorCode, patch) {
+    async function updateTutorRecord(tutorCode, patch) {
       const norm = (tutorCode || "").trim().toUpperCase();
       const list = getTutors();
       const idx = list.findIndex((t) => (t.code || "").toUpperCase() === norm);
       if (idx >= 0) {
         list[idx] = { ...list[idx], ...patch };
         localStorage.setItem(TUTORS_KEY, JSON.stringify(list));
+        if (window.TUBA_DB && typeof window.TUBA_DB.pushTutors === "function") {
+          await window.TUBA_DB.pushTutors(list);
+        }
         return list[idx];
       }
       return null;
@@ -1200,8 +1209,26 @@
     document.getElementById("createTutorPwBackBtn").addEventListener("click", resetTutorLoginForms);
     document.getElementById("enterTutorPwBackBtn").addEventListener("click", resetTutorLoginForms);
 
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      if (window.TUBA_DB) {
+        const oldText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Checking...";
+        try {
+          if (typeof window.TUBA_DB.syncTutorsToLocal === "function") {
+            await window.TUBA_DB.syncTutorsToLocal();
+          }
+          if (typeof window.TUBA_DB.syncAdmissionsToLocal === "function") {
+            await window.TUBA_DB.syncAdmissionsToLocal();
+          }
+        } catch (err) {
+          console.error("Sync failed:", err);
+        }
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
       const found = findTutor(document.getElementById("tutorCodeInput").value);
       if (!found) {
         document.getElementById("loginError").hidden = false;
@@ -1224,7 +1251,7 @@
       }
       errEl.hidden = true;
       const pwRec = await window.TUBA_AUTH.createPasswordRecord(pw);
-      const updated = updateTutorRecord(pendingAuthTutor.code, pwRec) || { ...pendingAuthTutor, ...pwRec };
+      const updated = (await updateTutorRecord(pendingAuthTutor.code, pwRec)) || { ...pendingAuthTutor, ...pwRec };
       resetTutorLoginForms();
       showTutorSettingsLoggedIn(true);
       renderDashboard(updated);
@@ -1269,7 +1296,7 @@
         return;
       }
       const pwRec = await window.TUBA_AUTH.createPasswordRecord(nw);
-      activeTutor = updateTutorRecord(activeTutor.code, pwRec) || { ...activeTutor, ...pwRec };
+      activeTutor = (await updateTutorRecord(activeTutor.code, pwRec)) || { ...activeTutor, ...pwRec };
       document.getElementById("changeTutorPwForm").reset();
       msgEl.style.color = "#0c7e7e";
       msgEl.textContent = "Password updated successfully!";
