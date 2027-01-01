@@ -411,7 +411,7 @@ function renderAdmissions() {
   });
 
   document.querySelectorAll("[data-reset-stu-pw]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       if (!confirm("Reset this student's password? They can create a new password on next login.")) return;
       const updated = getAdmissions();
       const idx = Number(btn.dataset.resetStuPw);
@@ -419,6 +419,9 @@ function renderAdmissions() {
       delete updated[idx].passwordSalt;
       delete updated[idx].passwordSetAt;
       localStorage.setItem(ADMISSIONS_KEY, JSON.stringify(updated));
+      if (window.TUBA_DB && typeof window.TUBA_DB.pushAdmission === "function") {
+        await window.TUBA_DB.pushAdmission(updated[idx]);
+      }
       renderAdmissions();
       showToast("Student password reset!");
     });
