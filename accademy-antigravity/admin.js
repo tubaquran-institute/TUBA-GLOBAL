@@ -118,12 +118,20 @@ async function setLoggedIn(state) {
     renderSyllabusEditors();
     renderSettings();
 
-    if (window.TUBA_DB && typeof window.TUBA_DB.syncAdmissionsToLocal === "function") {
-      const ok = await window.TUBA_DB.syncAdmissionsToLocal();
-      if (ok) {
+    if (window.TUBA_DB) {
+      const [admOk, tutOk] = await Promise.all([
+        typeof window.TUBA_DB.syncAdmissionsToLocal === "function"
+          ? window.TUBA_DB.syncAdmissionsToLocal()
+          : false,
+        typeof window.TUBA_DB.syncTutorsToLocal === "function"
+          ? window.TUBA_DB.syncTutorsToLocal()
+          : false
+      ]);
+      if (admOk || tutOk) {
         renderOverview();
         renderAdmissions();
         renderHifzProgress();
+        renderTutorsEditor();
       }
     }
   }
@@ -1140,7 +1148,7 @@ function renderTutorsEditor() {
   });
 
   container.querySelectorAll("[data-reset-tutor-pw]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       if (!confirm("Reset this Usthadh's password? They will create a new password on next login.")) return;
       const updated = getTutors();
       const idx = Number(btn.dataset.resetTutorPw);
@@ -1148,6 +1156,9 @@ function renderTutorsEditor() {
       delete updated[idx].passwordSalt;
       delete updated[idx].passwordSetAt;
       localStorage.setItem(TUTORS_KEY, JSON.stringify(updated));
+      if (window.TUBA_DB && typeof window.TUBA_DB.pushTutors === "function") {
+        await window.TUBA_DB.pushTutors(updated);
+      }
       renderTutorsEditor();
       showToast("Usthadh password reset!");
     });
@@ -1162,10 +1173,15 @@ function renderTutorsEditor() {
   });
 
   container.querySelectorAll("[data-remove-tutor]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       const updated = getTutors();
-      updated.splice(Number(btn.dataset.removeTutor), 1);
+      const idx = Number(btn.dataset.removeTutor);
+      const removed = updated[idx];
+      updated.splice(idx, 1);
       localStorage.setItem(TUTORS_KEY, JSON.stringify(updated));
+      if (removed && removed.code && window.TUBA_DB && typeof window.TUBA_DB.deleteTutor === "function") {
+        await window.TUBA_DB.deleteTutor(removed.code);
+      }
       renderTutorsEditor();
       renderAdmissions();
       showToast("Usthadh removed");
@@ -1186,13 +1202,16 @@ document.getElementById("addTutorBtn").addEventListener("click", () => {
   renderTutorsEditor();
 });
 
-document.getElementById("saveTutorsBtn").addEventListener("click", () => {
+document.getElementById("saveTutorsBtn").addEventListener("click", async () => {
   const tutors = getTutors();
   document.querySelectorAll("#tutorsEditor [data-tfield]").forEach((el) => {
     const idx = Number(el.dataset.tidx);
     tutors[idx][el.dataset.tfield] = el.value.trim();
   });
   localStorage.setItem(TUTORS_KEY, JSON.stringify(tutors));
+  if (window.TUBA_DB && typeof window.TUBA_DB.pushTutors === "function") {
+    await window.TUBA_DB.pushTutors(tutors);
+  }
   renderAdmissions();
   showToast("External Usthadhs saved!");
 });
