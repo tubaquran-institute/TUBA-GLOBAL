@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://aghlicpechtajpfvesqz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_V85KszeKI6nKOSv1d5bhXA_TuUeV6Fi";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFnaGxpY3BlY2h0YWpwZnZlc3F6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3ODkxNjUsImV4cCI6MjExNDM2NTE2NX0.YRNUjfQAuuG5C8CNks4WEzf8bL_ks-rxPYM9MPoA6cI";
 
 window.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
