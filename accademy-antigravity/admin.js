@@ -105,7 +105,7 @@ function getAdmissions() {
   }
 }
 
-function setLoggedIn(state) {
+async function setLoggedIn(state) {
   loginScreen.hidden = state;
   adminLayout.hidden = !state;
   if (state) {
@@ -117,6 +117,15 @@ function setLoggedIn(state) {
     renderCoursesEditor();
     renderSyllabusEditors();
     renderSettings();
+
+    if (window.TUBA_DB && typeof window.TUBA_DB.syncAdmissionsToLocal === "function") {
+      const ok = await window.TUBA_DB.syncAdmissionsToLocal();
+      if (ok) {
+        renderOverview();
+        renderAdmissions();
+        renderHifzProgress();
+      }
+    }
   }
 }
 
