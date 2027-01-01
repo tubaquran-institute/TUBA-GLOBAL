@@ -219,4 +219,45 @@ window.TUBA_DB = {
       return { error: err };
     }
   },
+  async pushQuiz(entry) {
+    const id = `${entry.studentCode}_${entry.date}`;
+    const payload = {
+      id,
+      student_code: entry.studentCode,
+      student_name: entry.studentName || null,
+      tutor_code: entry.tutorCode || null,
+      quiz_date: entry.date,
+      questions: entry.questions || [],
+      published: Boolean(entry.published),
+      published_at: entry.publishedAt || null,
+      updated_at: entry.updatedAt || new Date().toISOString()
+    };
+    return this.upsertRow("quizzes", payload, "id");
+  },
+
+  async syncQuizzesToLocal() {
+    if (!window.sb) return false;
+    try {
+      const { data, error } = await window.sb.from("quizzes").select("*");
+      if (error) {
+        console.error("syncQuizzesToLocal error:", error);
+        return false;
+      }
+      const mapped = (data || []).map((row) => ({
+        studentCode: row.student_code,
+        studentName: row.student_name || "",
+        tutorCode: row.tutor_code || "",
+        date: row.quiz_date,
+        questions: Array.isArray(row.questions) ? row.questions : [],
+        published: Boolean(row.published),
+        publishedAt: row.published_at || "",
+        updatedAt: row.updated_at || ""
+      }));
+      localStorage.setItem("tuba_quizzes", JSON.stringify(mapped));
+      return true;
+    } catch (err) {
+      console.error("syncQuizzesToLocal exception:", err);
+      return false;
+    }
+  }
 };
