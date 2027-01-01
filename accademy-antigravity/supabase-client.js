@@ -1,62 +1,68 @@
-/* ============================================================
- * TUBA Global Quranic Institute — Supabase Client Helper
- * 1. Add CDN in HTML before this file:
- *    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
- * 2. Paste your Project URL & Publishable Key below.
- * ============================================================ */
-(function (global) {
-  const SUPABASE_URL = "https://aghlicpechtajpfvesqz.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_V85KszeKI6nKOSv1d5bhXA_TuUeV6Fi";
+const SUPABASE_URL = "https://aghlicpechtajpfvesqz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_V85KszeKI6nKOSv1d5bhXA_TuUeV6Fi";
 
-  const isConfigured =
-    typeof SUPABASE_URL === "string" &&
-    SUPABASE_URL.startsWith("https://") &&
-    typeof SUPABASE_KEY === "string" &&
-    !SUPABASE_KEY.includes("YOUR_SUPABASE");
+window.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  const sb =
-    isConfigured && global.supabase && typeof global.supabase.createClient === "function"
-      ? global.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-      : null;
+window.TUBA_DB = {
+  isConfigured: Boolean(window.sb && SUPABASE_URL && SUPABASE_KEY),
 
-  async function fetchAll(table, orderCol, ascending = false) {
-    if (!sb) return null;
-    let query = sb.from(table).select("*");
-    if (orderCol) query = query.order(orderCol, { ascending });
-    const { data, error } = await query;
-    if (error) {
-      console.error(`[Supabase fetchAll ${table}]`, error.message);
-      return null;
+  async pushAdmission(data) {
+    if (!window.sb) return { error: "Supabase not initialized" };
+    try {
+      const payload = {
+        student_code: data.studentCode,
+        student_name: data.studentName,
+        age_group: data.ageGroup || null,
+        course: data.course,
+        plan: data.plan || null,
+        country: data.country || null,
+        phone: data.phone,
+        notes: data.notes || null,
+        status: data.status || "Pending",
+        submitted_at: data.submittedAt || new Date().toISOString()
+      };
+
+      const { data: result, error } = await window.sb
+        .from("admissions")
+        .insert([payload])
+        .select();
+
+      if (error) {
+        console.error("Supabase admission insert error:", error);
+        return { error };
+      }
+      return { data: result };
+    } catch (err) {
+      console.error("pushAdmission exception:", err);
+      return { error: err };
     }
-    return data;
-  }
+  },
 
-  async function upsertRow(table, row, onConflict) {
-    if (!sb) return null;
-    const opts = onConflict ? { onConflict } : undefined;
-    const { data, error } = await sb.from(table).upsert(row, opts).select();
-    if (error) {
-      console.error(`[Supabase upsert ${table}]`, error.message);
-      return null;
-    }
-    return data && data[0] ? data[0] : true;
-  }
+  async syncSiteConfigToLocal() {
+    if (!window.sb) return false;
+    try {
+      const { data, error } = await window.sb
+        .from("site_config")
+        .select("*")
+        .eq("id", "main")
+        .single();
 
-  async function deleteBy(table, col, val) {
-    if (!sb) return false;
-    const { error } = await sb.from(table).delete().eq(col, val);
-    if (error) {
-      console.error(`[Supabase delete ${table}]`, error.message);
+      if (error || !data) return false;
+
+      const cfg = {
+        phone1: data.phone1 || "",
+        phone2: data.phone2 || "",
+        email: data.email || "",
+        availability: data.availability || "",
+        heroSubtitle: data.hero_subtitle || "",
+        courses: Array.isArray(data.courses) ? data.courses : [],
+        syllabus: data.syllabus || {}
+      };
+      localStorage.setItem("tuba_site_config", JSON.stringify(cfg));
+      return true;
+    } catch (err) {
+      console.error("syncSiteConfigToLocal error:", err);
       return false;
     }
-    return true;
   }
-
-  global.TUBA_DB = {
-    sb,
-    isConfigured: Boolean(sb),
-    fetchAll,
-    upsertRow,
-    deleteBy
-  };
-})(window);
+};
