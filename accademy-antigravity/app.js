@@ -318,8 +318,8 @@ function downloadEnrollmentCard(data) {
   logo.src = "assets/logo.png";
 }
 
-// Form submission (saves locally for demo)
-trialForm.addEventListener("submit", (e) => {
+// Form submission (saves to Supabase + localStorage fallback)
+trialForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(trialForm).entries());
   data.submittedAt = new Date().toISOString();
@@ -330,6 +330,25 @@ trialForm.addEventListener("submit", (e) => {
   existing.push(data);
   localStorage.setItem("tuba_trial_requests", JSON.stringify(existing));
   lastEnrollment = data;
+
+  if (window.TUBA_DB && window.TUBA_DB.isConfigured) {
+    await window.TUBA_DB.upsertRow(
+      "admissions",
+      {
+        student_code: data.studentCode,
+        student_name: data.studentName || "",
+        age_group: data.ageGroup || "",
+        course: data.course || "",
+        plan: data.plan || "",
+        country: data.country || "",
+        phone: data.phone || "",
+        notes: data.notes || "",
+        status: data.status,
+        submitted_at: data.submittedAt
+      },
+      "student_code"
+    );
+  }
 
   const codeEl = document.getElementById("generatedCode");
   if (codeEl) codeEl.textContent = data.studentCode;
