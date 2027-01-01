@@ -27,7 +27,7 @@ window.TUBA_DB = {
     }
   },
 
- async pushAdmission(data) {
+  async pushAdmission(data) {
     const payload = {
       student_code: data.studentCode,
       student_name: data.studentName,
@@ -77,6 +77,7 @@ window.TUBA_DB = {
       return false;
     }
   },
+
   async syncAdmissionsToLocal() {
     if (!window.sb) return false;
     try {
@@ -117,13 +118,13 @@ window.TUBA_DB = {
       return false;
     }
   },
+
   async syncTutorsToLocal() {
     if (!window.sb) return false;
     try {
       const { data, error } = await window.sb
         .from("tutors")
-        .select("*")
-        .order("created_at", { ascending: true });
+        .select("*");
 
       if (error) {
         console.error("syncTutorsToLocal error:", error);
