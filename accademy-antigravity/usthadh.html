@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usthadh Portal — TUBA Global Quranic Institute</title>
+  <meta name="theme-color" content="#12a5a5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="TUBA Usthadh" />
+  <link rel="manifest" href="usthadh-manifest.json" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #12a5a5;
+      --teal-dark: #0c7e7e;
+      --teal-soft: #e6f7f7;
+      --ink: #0f1720;
+      --muted: #52606d;
+      --line: #e2e8ec;
+      --bg: #f4f8f8;
+      --surface: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .container { width: min(920px, 92%); margin: 0 auto; padding: 24px 0 40px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 22px; gap: 12px;
+    }
+    .topbar img { height: 38px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 10px; padding: 10px 16px;
+      font: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+    .btn-block { width: 100%; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; padding: 24px;
+      box-shadow: 0 12px 30px rgba(15, 23, 32, 0.05);
+      margin-bottom: 18px;
+    }
+    .login-card { max-width: 440px; margin: 40px auto; text-align: center; }
+    .login-card h1 { font-size: 1.55rem; margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    input, select, textarea {
+      width: 100%; font: inherit; padding: 10px 12px;
+      border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    }
+    input.code-input {
+      font-weight: 800; font-size: 1.15rem; letter-spacing: 0.08em;
+      text-transform: uppercase; text-align: center; margin: 16px 0 12px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); }
+    .error { color: #d64545; font-size: 0.84rem; margin-bottom: 12px; }
+    .hero-banner {
+      background: var(--ink); color: #fff; border-radius: 18px;
+      padding: 24px; display: flex; justify-content: space-between;
+      align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .code-pill {
+      background: rgba(18, 165, 165, 0.25); color: #7ee8e8;
+      padding: 6px 14px; border-radius: 999px; font-weight: 800;
+      letter-spacing: 0.08em; font-size: 0.9rem;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; padding: 16px;
+    }
+    .stat-box span { font-size: 0.78rem; color: var(--muted); font-weight: 700; display: block; }
+    .stat-box strong { font-size: 1.55rem; color: var(--ink); }
+    .student-list { display: grid; gap: 14px; }
+    .student-item {
+      border: 1px solid var(--line); border-radius: 14px;
+      background: var(--bg); overflow: hidden;
+    }
+    .student-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; padding: 14px 16px;
+      background: var(--surface); cursor: pointer; width: 100%;
+      border: none; text-align: left; font: inherit;
+    }
+    .student-head:hover { background: #f9fcfc; }
+    .student-item.open .student-head { border-bottom: 1px solid var(--line); }
+    .student-body {
+      display: none; padding: 16px; gap: 12px;
+    }
+    .student-item.open .student-body { display: grid; }
+    .stu-chevron {
+      font-size: 0.9rem; color: var(--muted); transition: transform 0.2s ease; display: inline-block;
+    }
+    .student-item.open .stu-chevron { transform: rotate(180deg); }
+    .student-meta {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px; font-size: 0.86rem; color: var(--muted);
+    }
+    .student-meta strong { color: var(--ink); }
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .note-row { display: grid; gap: 6px; }
+    .note-row label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .card-tabs {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    }
+    .card-tab {
+      border: 1.5px solid var(--line); background: var(--surface); color: var(--muted);
+      border-radius: 10px; padding: 8px 6px; font: inherit; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; text-align: center;
+    }
+    .card-tab.active {
+      background: var(--ink); border-color: var(--ink); color: #fff;
+    }
+    .card-pane { display: none; gap: 12px; }
+    .card-pane.active { display: grid; }
+    .simple-hajar-box {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 14px; display: grid; gap: 10px;
+    }
+    .simple-hajar-btns {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    }
+    /* Master Syllabus Tracker (Usthadh Edit View) */
+    .syl-box {
+      margin-top: 4px; padding: 12px; border-radius: 12px;
+      background: #fff; border: 1px solid #d5eaea; display: grid; gap: 8px;
+    }
+    .syl-list { display: grid; gap: 6px; }
+    .syl-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line);
+      font-size: 0.82rem;
+    }
+    .syl-row.completed { background: var(--teal-soft); border-color: #9be0e0; }
+    .syl-row.in_progress { background: #fdf6e4; border-color: #ecd8ad; }
+    .juz-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+    .juz-tile {
+      border: 1.5px solid var(--line); border-radius: 10px; padding: 7px 3px;
+      background: var(--bg); color: var(--muted); font: inherit; font-weight: 800; font-size: 0.74rem;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px;
+    }
+    .juz-tile small { font-size: 0.6rem; font-weight: 700; opacity: 0.85; }
+    .juz-tile.completed { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
+    .juz-tile.in_progress { background: #fdf6e4; border-color: #d4a84d; color: #8a5c00; }
+    .juz-tile.selected { box-shadow: 0 0 0 2px var(--ink); }
+    .pages-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+    .page-btn {
+      aspect-ratio: 1 / 1; border: 1px solid var(--line); border-radius: 7px;
+      background: #fff; color: var(--muted); font: inherit; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+    }
+    .page-btn.done { background: var(--teal); border-color: var(--teal-dark); color: #fff; }
+    .surah-edit-list { display: grid; gap: 6px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
+    .surah-edit-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
+      padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line);
+      font-size: 0.82rem;
+    }
+    .surah-edit-row.done { background: var(--teal-soft); border-color: #9be0e0; }
+    .surah-edit-row.partial { background: #fdfaf0; border-color: #e8d5a2; }
+    .surah-mini-bar { height: 5px; border-radius: 999px; background: #dce8e8; overflow: hidden; margin-top: 4px; }
+    .surah-mini-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #12a5a5, #e3b24c); }
+    @media (max-width: 640px) {
+      .juz-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .pages-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .surah-edit-row { grid-template-columns: 1fr; }
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 640px) {
+      .container { width: 94%; padding: 16px 0 32px; }
+      .topbar { flex-wrap: wrap; }
+      .topbar img { height: 32px; }
+      .hero-banner { padding: 18px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .student-meta { grid-template-columns: 1fr; }
+      .hifz-inputs-grid { grid-template-columns: 1fr !important; }
+      #tutorStudentSearch, #hajarDate { width: 100% !important; }
+      .card { padding: 16px; border-radius: 16px; }
+      .student-head { padding: 12px 14px; }
+      .student-body { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a href="index.html"><img src="assets/logo.png" alt="TUBA Logo" /></a>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn btn-outline btn-sm" id="topInstallBtn">Install App</button>
+        <a href="index.html" class="btn btn-outline btn-sm" id="topHomeBtn">Home</a>
+        <button type="button" class="btn btn-outline btn-sm" id="topSettingsBtn" hidden>Settings</button>
+      </div>
+    </header>
+
+    <!-- Login View -->
+    <section class="card login-card" id="loginView">
+      <h1>Usthadh Portal</h1>
+      <p class="muted" id="tutorLoginSubtitle">Enter your Usthadh Code (sent by TUBA Admin) to view your assigned students.</p>
+
+      <!-- Step 1: Usthadh Code -->
+      <form id="loginForm">
+        <input type="text" id="tutorCodeInput" class="code-input" placeholder="UST-XXXX" required autocomplete="off" />
+        <p class="error" id="loginError" hidden>Usthadh code not found. Please check the link or code from Admin.</p>
+        <button type="submit" class="btn btn-primary btn-block">Continue →</button>
+      </form>
+
+      <!-- Step 2a: First-Time Create Password -->
+      <form id="createTutorPwForm" hidden style="margin-top:12px;text-align:left;display:grid;gap:10px;">
+        <div style="background:var(--teal-soft);color:var(--teal-dark);border-radius:10px;padding:9px 12px;font-size:0.82rem;font-weight:700;text-align:center;">
+          Assalamu Alaikum <span id="createPwTutorName"></span>! Create your own password.
+        </div>
+        <label style="font-size:0.8rem;font-weight:700;">New Password
+          <input type="password" id="newTutorPw" required minlength="4" placeholder="At least 4 characters" autocomplete="new-password" style="margin-top:4px;" />
+        </label>
+        <label style="font-size:0.8rem;font-weight:700;">Confirm Password
+          <input type="password" id="confirmTutorPw" required minlength="4" placeholder="Re-enter password" autocomplete="new-password" style="margin-top:4px;" />
+        </label>
+        <p class="error" id="createTutorPwError" hidden style="margin:0;"></p>
+        <button type="submit" class="btn btn-primary btn-block">Create Password &amp; Login</button>
+        <button type="button" class="btn btn-outline btn-block" id="createTutorPwBackBtn">← Change Code</button>
+      </form>
+
+      <!-- Step 2b: Returning Enter Password -->
+      <form id="enterTutorPwForm" hidden style="margin-top:12px;text-align:left;display:grid;gap:10px;">
+        <div style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:0.82rem;font-weight:700;text-align:center;">
+          Logging in as <span id="enterPwTutorName"></span> (<span id="enterPwTutorCode"></span>)
+        </div>
+        <label style="font-size:0.8rem;font-weight:700;">Password
+          <input type="password" id="enterTutorPw" required placeholder="Enter your password" autocomplete="current-password" style="margin-top:4px;" />
+        </label>
+        <p class="error" id="enterTutorPwError" hidden style="margin:0;">Incorrect password. Please try again.</p>
+        <button type="submit" class="btn btn-primary btn-block">Login to Usthadh App</button>
+        <button type="button" class="btn btn-outline btn-block" id="enterTutorPwBackBtn">← Change Code</button>
+        <p class="muted" style="font-size:0.76rem;text-align:center;">Forgot password? Ask Admin to reset it.</p>
+      </form>
+
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);">
+        <button type="button" class="btn btn-outline btn-block" id="installAppBtn">Download as Phone App</button>
+        <p class="muted" id="installHint" style="font-size:0.78rem;margin-top:8px;" hidden>
+          On iPhone: tap <strong>Share</strong> → <strong>Add to Home Screen</strong>. On Android: tap browser menu → <strong>Install App</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboardView" hidden>
+      <div class="hero-banner">
+        <div>
+          <span style="font-size:0.78rem;color:#9fb0bf;font-weight:700;">ASSALAMU ALAIKUM</span>
+          <h1 id="tutorNameHeading" style="font-size:1.6rem;">Usthadh</h1>
+          <p id="tutorMetaHeading" style="font-size:0.86rem;color:#b7c4cf;"></p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="code-pill" id="tutorCodePill">UST-0000</span>
+          <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><span>Assigned Students</span><strong id="statAssigned">0</strong></div>
+        <div class="stat-box"><span>Pending Contact</span><strong id="statPending">0</strong></div>
+        <div class="stat-box"><span>Active / Enrolled</span><strong id="statActive">0</strong></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <h2 style="font-size:1.15rem;">My Assigned Students</h2>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <input type="search" id="tutorStudentSearch" placeholder="Search name, code, or course..." style="width:220px;max-width:100%;padding:6px 10px;font-size:0.84rem;" />
+            <label for="hajarDate" style="font-size:0.8rem;font-weight:700;color:var(--muted);">Hajar Date:</label>
+            <input type="date" id="hajarDate" style="width:auto;padding:6px 10px;font-size:0.84rem;" />
+          </div>
+        </div>
+        <div class="student-list" id="studentList"></div>
+        <p class="muted" id="noStudentsMsg" hidden style="text-align:center;padding:18px 0;">
+          No students are currently assigned to your code. Please check back later.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Settings Modal (Change Password) -->
+  <div id="settingsModal" hidden style="position:fixed;inset:0;z-index:100;background:rgba(15,23,32,0.55);display:flex;align-items:center;justify-content:center;padding:16px;">
+    <div class="card" style="width:min(420px,100%);margin:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <h2 style="font-size:1.2rem;">Settings</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="closeSettingsBtn">Close</button>
+      </div>
+      <div id="tutorSettingsAuthBox" hidden>
+        <strong style="font-size:0.9rem;display:block;margin-bottom:8px;">Change Password</strong>
+        <form id="changeTutorPwForm" style="display:grid;gap:8px;">
+          <input type="password" id="curTutorPwChange" required placeholder="Current password" autocomplete="current-password" />
+          <input type="password" id="newTutorPwChange" required minlength="4" placeholder="New password (min 4 chars)" autocomplete="new-password" />
+          <input type="password" id="confirmTutorPwChange" required minlength="4" placeholder="Confirm new password" autocomplete="new-password" />
+          <p class="error" id="changeTutorPwMsg" hidden style="margin:0;font-size:0.8rem;"></p>
+          <button type="submit" class="btn btn-primary btn-block">Update Password</button>
+        </form>
+      </div>
+      <p class="muted" id="tutorSettingsGuestMsg" style="text-align:center;padding:10px 0;">Sign in with your Usthadh Code to manage your password.</p>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="auth-utils.js"></script>
+  <script src="syllabus-data.js"></script>
+  <script src="report-utils.js"></script>
+  <script>
+    const TUTORS_KEY = "tuba_external_tutors";
+    const ADMISSIONS_KEY = "tuba_trial_requests";
+    const ATTENDANCE_KEY = "tuba_attendance";
+    const HIFZ_KEY = "tuba_hifz_logs";
+    const QUIZ_KEY = "tuba_quizzes";
+    const QUIZ_RESULTS_KEY = "tuba_quiz_results";
+    const SESSION_KEY = "tuba_active_usthadh_code";
+
+    function getQuizzes() {
+      try { return JSON.parse(localStorage.getItem(QUIZ_KEY) || "[]"); } catch { return []; }
+    }
+    function saveQuizForStudent(studentCode, studentName, tutorCode, date, questions, published = false) {
+      const list = getQuizzes();
+      const idx = list.findIndex((q) => q.studentCode === studentCode && q.date === date);
+      const nowIso = new Date().toISOString();
+      const entry = {
+        studentCode,
+        studentName,
+        tutorCode,
+        date,
+        questions,
+        published: Boolean(published),
+        publishedAt: published ? nowIso : (idx >= 0 ? list[idx].publishedAt || "" : ""),
+        updatedAt: nowIso
+      };
+      if (idx >= 0) list[idx] = entry;
+      else list.push(entry);
+      localStorage.setItem(QUIZ_KEY, JSON.stringify(list));
+    }
+    function getQuizResults() {
+      try { return JSON.parse(localStorage.getItem(QUIZ_RESULTS_KEY) || "[]"); } catch { return []; }
+    }
+    let activeTutor = null;
+    const openStudentCodes = new Set();
+    const activeTabByStudent = {};
+
+    function getDynamicReadingLessons() { return window.TUBA_SYLLABUS.getSyllabusConfig().readingLessons; }
+    function getDynamicTajweedTopics() { return window.TUBA_SYLLABUS.getSyllabusConfig().tajweedTopics; }
+    function getDynamicKeySurahs() {
+      return window.TUBA_SYLLABUS.getSyllabusConfig().keySurahs.map((s) => window.TUBA_SYLLABUS.formatSurahOption(s));
+    }
+
+    const KEY_SURAHS = getDynamicKeySurahs();
+    const DEMO_READING_LESSONS = getDynamicReadingLessons();
+    const DEMO_TAJWEED_TOPICS = getDynamicTajweedTopics();
+    const openTrackerCodes = new Set();
+    const selectedJuzByStudent = {};
+
+    function renderUsthadhSyllabusEditor(container, courseName, studentCode) {
+      const SYL = window.TUBA_SYLLABUS;
+      const cfg = SYL.getSyllabusConfig();
+      const prog = SYL.getStudentProgress(studentCode);
+      const stats = SYL.computeStudentProgressStats(courseName, studentCode);
+
+      if (stats.type === "complete_hifz") {
+        let selJuz = selectedJuzByStudent[studentCode] || 1;
+        if (selJuz < 1 || selJuz > 30) selJuz = 1;
+        const tiles = [];
+        for (let j = 1; j <= 30; j++) {
+          const r = SYL.getJuzPageRange(j);
+          const arr = Array.isArray(prog.juzPages[String(j)]) ? prog.juzPages[String(j)] : [];
+          const cls = arr.length >= r.count ? "completed" : arr.length > 0 ? "in_progress" : "";
+          tiles.push(`<button type="button" class="juz-tile ${cls} ${j === selJuz ? "selected" : ""}" data-ujuz="${j}"><span>J${j}</span><small>${arr.length}/${r.count}</small></button>`);
+        }
+        const range = SYL.getJuzPageRange(selJuz);
+        const doneSet = new Set(Array.isArray(prog.juzPages[String(selJuz)]) ? prog.juzPages[String(selJuz)] : []);
+        const pageBtns = [];
+        for (let p = range.start; p <= range.end; p++) {
+          pageBtns.push(`<button type="button" class="page-btn ${doneSet.has(p) ? "done" : ""}" data-upage="${p}">${p}</button>`);
+        }
+        container.innerHTML = `
+          <div style="font-size:0.78rem;color:var(--muted);"><strong>${stats.label}</strong> (${stats.pct}%) · Tap Juz, then tap pages to mark done</div>
+          <div class="juz-grid">${tiles.join("")}</div>
+          <div style="padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-top:4px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <strong style="font-size:0.84rem;">Juz ${selJuz} (Pages ${range.start}–${range.end})</strong>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-primary btn-sm" data-mark-full-juz="${selJuz}">Mark Full Juz</button>
+                <button type="button" class="btn btn-outline btn-sm" data-clear-juz="${selJuz}">Clear</button>
+              </div>
+            </div>
+            <div class="pages-grid">${pageBtns.join("")}</div>
+          </div>
+        `;
+        container.querySelectorAll("[data-ujuz]").forEach((b) => {
+          b.addEventListener("click", () => {
+            selectedJuzByStudent[studentCode] = Number(b.dataset.ujuz);
+            renderUsthadhSyllabusEditor(container, courseName, studentCode);
+          });
+        });
+        container.querySelectorAll("[data-upage]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const p = Number(b.dataset.upage);
+            const cur = SYL.getStudentProgress(studentCode);
+            const key = String(selJuz);
+            const set = new Set(Array.isArray(cur.juzPages[key]) ? cur.juzPages[key] : []);
+            if (set.has(p)) set.delete(p); else set.add(p);
+            cur.juzPages[key] = Array.from(set).sort((a, x) => a - x);
+            SYL.saveStudentProgress(studentCode, cur);
+            renderUsthadhSyllabusEditor(container, courseName, studentCode);
+          });
+        });
+        container.querySelector("[data-mark-full-juz]")?.addEventListener("click", () => {
+          const cur = SYL.getStudentProgress(studentCode);
+          const arr = [];
+          for (let p = range.start; p <= range.end; p++) arr.push(p);
+          cur.juzPages[String(selJuz)] = arr;
+          SYL.saveStudentProgress(studentCode, cur);
+          renderUsthadhSyllabusEditor(container, courseName, studentCode);
+        });
+        container.querySelector("[data-clear-juz]")?.addEventListener("click", () => {
+          const cur = SYL.getStudentProgress(studentCode);
+          cur.juzPages[String(selJuz)] = [];
+          SYL.saveStudentProgress(studentCode, cur);
+          renderUsthadhSyllabusEditor(container, courseName, studentCode);
+        });
+      } else if (stats.type === "key_surah") {
+        const rows = cfg.keySurahs.map((s) => {
+          const maxA = Number(s.ayahs) || 1;
+          const doneA = Math.min(maxA, Math.max(0, Number(prog.keySurahAyahs[String(s.id)] || 0)));
+          const sPct = Math.round((doneA / maxA) * 100);
+          const cls = doneA >= maxA ? "done" : doneA > 0 ? "partial" : "";
+          return `
+            <div class="surah-edit-row ${cls}">
+              <div>
+                <strong>${s.id}. ${SYL.escapeHtml(s.name)}</strong>
+                <span style="font-family:'Amiri',serif;font-size:1.05rem;color:var(--teal-dark);margin-left:6px;" dir="rtl">${SYL.escapeHtml(s.arabic)}</span>
+                <div class="muted" style="font-size:0.72rem;">${doneA} / ${maxA} Ayahs (${sPct}%)</div>
+                <div class="surah-mini-bar"><div class="surah-mini-fill" style="width:${sPct}%;"></div></div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input type="number" min="0" max="${maxA}" value="${doneA}" data-ayah-id="${s.id}" style="width:66px;padding:5px 7px;font-size:0.82rem;text-align:center;" />
+                <button type="button" class="btn btn-primary btn-sm" data-ayah-save="${s.id}">Save</button>
+                <button type="button" class="btn btn-outline btn-sm" data-ayah-full="${s.id}" data-ayah-max="${maxA}">✓</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+        container.innerHTML = `
+          <div style="font-size:0.78rem;color:var(--muted);"><strong>${stats.label}</strong> (${stats.pct}%)</div>
+          <div class="surah-edit-list">${rows}</div>
+        `;
+        container.querySelectorAll("[data-ayah-save]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const id = b.dataset.ayahSave;
+            const inp = container.querySelector(`[data-ayah-id="${id}"]`);
+            const maxVal = Number(inp.max) || 0;
+            const val = Math.min(maxVal, Math.max(0, Number(inp.value) || 0));
+            const cur = SYL.getStudentProgress(studentCode);
+            cur.keySurahAyahs[id] = val;
+            SYL.saveStudentProgress(studentCode, cur);
+            renderUsthadhSyllabusEditor(container, courseName, studentCode);
+          });
+        });
+        container.querySelectorAll("[data-ayah-full]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const id = b.dataset.ayahFull;
+            const maxVal = Number(b.dataset.ayahMax) || 0;
+            const cur = SYL.getStudentProgress(studentCode);
+            cur.keySurahAyahs[id] = maxVal;
+            SYL.saveStudentProgress(studentCode, cur);
+            renderUsthadhSyllabusEditor(container, courseName, studentCode);
+          });
+        });
+      } else {
+        const list = stats.type === "tajweed" ? cfg.tajweedTopics : cfg.readingLessons;
+        const rows = list.map((title, idx) => {
+          const st = prog.lessonStatus[String(idx)] || "not_started";
+          return `
+            <div class="syl-row ${st}">
+              <strong style="flex:1;">${SYL.escapeHtml(title)}</strong>
+              <select data-lesson-idx="${idx}" style="width:auto;padding:5px 8px;font-size:0.78rem;font-weight:700;">
+                <option value="not_started" ${st === "not_started" ? "selected" : ""}>Upcoming</option>
+                <option value="in_progress" ${st === "in_progress" ? "selected" : ""}>In Progress</option>
+                <option value="completed" ${st === "completed" ? "selected" : ""}>✓ Completed</option>
+              </select>
+            </div>
+          `;
+        }).join("");
+        container.innerHTML = `
+          <div style="font-size:0.78rem;color:var(--muted);"><strong>${stats.label}</strong> (${stats.pct}%)</div>
+          <div class="syl-list">${rows}</div>
+        `;
+        container.querySelectorAll("[data-lesson-idx]").forEach((sel) => {
+          sel.addEventListener("change", () => {
+            const cur = SYL.getStudentProgress(studentCode);
+            cur.lessonStatus[sel.dataset.lessonIdx] = sel.value;
+            SYL.saveStudentProgress(studentCode, cur);
+            renderUsthadhSyllabusEditor(container, courseName, studentCode);
+          });
+        });
+      }
+    }
+
+    function getHifzLogs() {
+      try { return JSON.parse(localStorage.getItem(HIFZ_KEY) || "[]"); } catch { return []; }
+    }
+    function saveHifzEntry(entry) {
+      if (entry.date > getTodayISO()) return false;
+      const list = getHifzLogs();
+      const idx = list.findIndex((h) => h.studentCode === entry.studentCode && h.date === entry.date);
+      const nowIso = new Date().toISOString();
+      if (idx >= 0) {
+        if (isEntryLocked(list[idx])) return false;
+        list[idx] = { ...list[idx], ...entry, createdAt: list[idx].createdAt || list[idx].updatedAt || nowIso, updatedAt: nowIso };
+      } else {
+        list.push({ ...entry, createdAt: nowIso, updatedAt: nowIso });
+      }
+      localStorage.setItem(HIFZ_KEY, JSON.stringify(list));
+      return true;
+    }
+    function isMemorizationCourse(courseName) {
+      return /memorization|hifz|key surah/i.test(courseName || "");
+    }
+    function isKeySurahCourse(courseName) {
+      return /key surah/i.test(courseName || "");
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset() * 60000;
+      return new Date(d.getTime() - offset).toISOString().split("T")[0];
+    }
+    function isEntryLocked(entry) {
+      if (!entry) return false;
+      const recordedTime = new Date(entry.createdAt || entry.updatedAt || 0).getTime();
+      if (!recordedTime) return false;
+      return Date.now() - recordedTime >= 24 * 60 * 60 * 1000;
+    }
+    function getAttendance() {
+      try { return JSON.parse(localStorage.getItem(ATTENDANCE_KEY) || "[]"); } catch { return []; }
+    }
+    function saveAttendanceEntry(entry) {
+      if (entry.date > getTodayISO()) return false;
+      const list = getAttendance();
+      const idx = list.findIndex((a) => a.studentCode === entry.studentCode && a.date === entry.date);
+      const nowIso = new Date().toISOString();
+      if (idx >= 0) {
+        if (isEntryLocked(list[idx])) return false;
+        list[idx] = { ...list[idx], ...entry, createdAt: list[idx].createdAt || list[idx].updatedAt || nowIso, updatedAt: nowIso };
+      } else {
+        list.push({ ...entry, createdAt: nowIso, updatedAt: nowIso });
+      }
+      localStorage.setItem(ATTENDANCE_KEY, JSON.stringify(list));
+      return true;
+    }
+
+    function getTutors() {
+      try { return JSON.parse(localStorage.getItem(TUTORS_KEY) || "[]"); } catch { return []; }
+    }
+    function getAdmissions() {
+      try { return JSON.parse(localStorage.getItem(ADMISSIONS_KEY) || "[]"); } catch { return []; }
+    }
+    function findTutor(code) {
+      const norm = (code || "").trim().toUpperCase();
+      return getTutors().find((t) => (t.code || "").toUpperCase() === norm) || null;
+    }
+
+    function renderDashboard(tutor) {
+      activeTutor = tutor;
+      localStorage.setItem(SESSION_KEY, tutor.code);
+      document.getElementById("loginView").hidden = true;
+      document.getElementById("dashboardView").hidden = false;
+      document.getElementById("tutorNameHeading").textContent = tutor.name || "Usthadh";
+      document.getElementById("tutorMetaHeading").textContent =
+        [tutor.specialization, tutor.languages].filter(Boolean).join(" · ");
+      document.getElementById("tutorCodePill").textContent = tutor.code;
+
+      const all = getAdmissions();
+      const allMine = all
+        .map((s, idx) => ({ ...s, _idx: idx }))
+        .filter((s) => s.assignedTutor === tutor.name || (s.assignedTutorCode && s.assignedTutorCode === tutor.code));
+
+      document.getElementById("statAssigned").textContent = allMine.length;
+      document.getElementById("statPending").textContent = allMine.filter((s) => !s.status || s.status === "Pending").length;
+      document.getElementById("statActive").textContent = allMine.filter((s) => s.status === "Enrolled" || s.status === "Active").length;
+
+      const query = (document.getElementById("tutorStudentSearch")?.value || "").trim().toLowerCase();
+      const mine = query
+        ? allMine.filter(
+            (s) =>
+              (s.studentName || "").toLowerCase().includes(query) ||
+              (s.studentCode || "").toLowerCase().includes(query) ||
+              (s.course || "").toLowerCase().includes(query)
+          )
+        : allMine;
+
+      const todayIso = getTodayISO();
+      const dateInput = document.getElementById("hajarDate");
+      dateInput.max = todayIso;
+      if (!dateInput.value || dateInput.value > todayIso) dateInput.value = todayIso;
+      const selectedDate = dateInput.value;
+      const allAttendance = getAttendance();
+      const allHifz = getHifzLogs();
+      const allQuizzes = getQuizzes();
+      const allQuizResults = getQuizResults();
+
+      const listEl = document.getElementById("studentList");
+      const emptyEl = document.getElementById("noStudentsMsg");
+      listEl.innerHTML = "";
+      emptyEl.hidden = mine.length > 0;
+
+      mine.forEach((s) => {
+        const waPhone = (s.phone || "").replace(/\D/g, "");
+        const st = s.status || "Pending";
+        const stuHistory = allAttendance.filter((a) => a.studentCode === s.studentCode);
+        const presentCount = stuHistory.filter((a) => a.status === "Present").length;
+        const pct = stuHistory.length ? Math.round((presentCount / stuHistory.length) * 100) : 0;
+        const todayEntry = stuHistory.find((a) => a.date === selectedDate);
+        const todayStatus = todayEntry ? todayEntry.status : "";
+        const locked = isEntryLocked(todayEntry);
+        const disabledAttr = locked ? "disabled" : "";
+        const lockStyle = locked ? "opacity:0.55;cursor:not-allowed;" : "";
+        const lockBadge = locked
+          ? `<span style="font-size:0.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef2f5;color:#52606d;">Locked (24h passed)</span>`
+          : "";
+
+        let hifzHtml = "";
+        const hifzToday = allHifz.find((h) => h.studentCode === s.studentCode && h.date === selectedDate) || {};
+        const hifzLocked = isEntryLocked(hifzToday.createdAt ? hifzToday : null);
+        const hDis = hifzLocked ? "disabled" : "";
+
+        if (isMemorizationCourse(s.course)) {
+          const surahField = isKeySurahCourse(s.course)
+            ? `<select data-hifz-surah="${s.studentCode}" ${hDis}>
+                <option value="">-- Select Key Surah --</option>
+                ${KEY_SURAHS.map((name) => `<option value="${name}" ${hifzToday.surah === name ? "selected" : ""}>${name}</option>`).join("")}
+               </select>`
+            : `<input type="text" data-hifz-surah="${s.studentCode}" ${hDis} value="${hifzToday.surah || ""}" placeholder="e.g., Surah Al-Baqarah / Juz 1" />`;
+
+          hifzHtml = `
+            <div style="margin-top:6px;padding:12px;border-radius:12px;background:#ffffff;border:1px solid #d5eaea;display:grid;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:0.84rem;color:var(--teal-dark);">Daily Memorization Log (${selectedDate})</strong>
+                ${hifzLocked ? `<span style="font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef2f5;color:#52606d;">Locked (24h)</span>` : ""}
+              </div>
+              <div class="note-row">
+                <label>Surah</label>
+                ${surahField}
+              </div>
+              <div class="hifz-inputs-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+                <div class="note-row">
+                  <label>Sabaq</label>
+                  <input type="text" data-hifz-sabaq="${s.studentCode}" ${hDis} value="${hifzToday.sabaq || ""}" placeholder="New ayah..." />
+                </div>
+                <div class="note-row">
+                  <label>Thakrar</label>
+                  <input type="text" data-hifz-thakrar="${s.studentCode}" ${hDis} value="${hifzToday.thakrar || ""}" placeholder="Repeat..." />
+                </div>
+                <div class="note-row">
+                  <label>Muraja'ah</label>
+                  <input type="text" data-hifz-murajaah="${s.studentCode}" ${hDis} value="${hifzToday.murajaah || ""}" placeholder="Revision..." />
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select data-hifz-grade="${s.studentCode}" ${hDis} style="width:auto;padding:7px 10px;font-size:0.82rem;">
+                  <option value="Excellent" ${hifzToday.grade === "Excellent" ? "selected" : ""}>Excellent</option>
+                  <option value="Good" ${!hifzToday.grade || hifzToday.grade === "Good" ? "selected" : ""}>Good</option>
+                  <option value="Needs Revision" ${hifzToday.grade === "Needs Revision" ? "selected" : ""}>Needs Revision</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" ${hDis} data-save-hifz="${s.studentCode}" data-sname="${s.studentName || ""}" data-scourse="${s.course || ""}">Save Progress</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const isTajweed = /tajweed/i.test(s.course || "");
+          const topicList = isTajweed ? DEMO_TAJWEED_TOPICS : DEMO_READING_LESSONS;
+          const topicLabel = isTajweed ? "Tajweed Topic / Rule (Demo)" : "Reading Lesson (Demo)";
+
+          hifzHtml = `
+            <div style="margin-top:6px;padding:12px;border-radius:12px;background:#ffffff;border:1px solid #d5eaea;display:grid;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:0.84rem;color:var(--teal-dark);">Daily Progress Log (${selectedDate})</strong>
+                ${hifzLocked ? `<span style="font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef2f5;color:#52606d;">Locked (24h)</span>` : ""}
+              </div>
+              <div class="note-row">
+                <label>${topicLabel}</label>
+                <select data-hifz-surah="${s.studentCode}" ${hDis}>
+                  <option value="">-- Select Lesson / Topic --</option>
+                  ${topicList.map((name) => `<option value="${name}" ${hifzToday.surah === name ? "selected" : ""}>${name}</option>`).join("")}
+                </select>
+              </div>
+              <div class="note-row">
+                <label>What Was Covered / Note</label>
+                <input type="text" data-hifz-sabaq="${s.studentCode}" ${hDis} value="${hifzToday.sabaq || ""}" placeholder="e.g., Page 4 practiced clearly..." />
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select data-hifz-grade="${s.studentCode}" ${hDis} style="width:auto;padding:7px 10px;font-size:0.82rem;">
+                  <option value="Completed" ${hifzToday.grade === "Completed" ? "selected" : ""}>Completed</option>
+                  <option value="Good" ${!hifzToday.grade || hifzToday.grade === "Good" ? "selected" : ""}>Good</option>
+                  <option value="Needs Practice" ${hifzToday.grade === "Needs Practice" ? "selected" : ""}>Needs Practice</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" ${hDis} data-save-hifz="${s.studentCode}" data-sname="${s.studentName || ""}" data-scourse="${s.course || ""}">Save Progress</button>
+              </div>
+            </div>
+          `;
+        }
+
+        const absentMsg = encodeURIComponent(
+          `Assalamu Alaikum,\n\nThis is a reminder from TUBA Global Quranic Institute.\n\nStudent: ${s.studentName || "-"} (${s.studentCode || "-"})\nCourse: ${s.course || "-"}\nDate: ${selectedDate}\nStatus: Absent\n\nPlease let us know if you would like to reschedule. JazakAllahu Khair.`
+        );
+        const absentBtn =
+          todayStatus === "Absent" && waPhone
+            ? `<a href="https://wa.me/${waPhone}?text=${absentMsg}" target="_blank" rel="noopener" class="btn btn-sm" style="background:#fdecec;color:#c93b3b;border:1px solid #f5c2c2;">Send Absent Alert (WA)</a>`
+            : "";
+
+        const quizObj = allQuizzes.find((q) => q.studentCode === s.studentCode && q.date === selectedDate);
+        const quizQuestions = quizObj && Array.isArray(quizObj.questions) ? quizObj.questions : [];
+        const quizResult = allQuizResults.find((r) => r.studentCode === s.studentCode && r.date === selectedDate);
+        const isPublished = Boolean(quizObj && quizObj.published);
+        const quizStatusBadge = quizResult
+          ? `<span style="font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark);">Score: ${quizResult.score}/${quizResult.total}</span>`
+          : isPublished
+            ? `<span style="font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark);">Sent to Student ✓ (${quizQuestions.length})</span>`
+            : `<span style="font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#fdf6e4;color:#9b701d;">Draft (${quizQuestions.length} Qs)</span>`;
+
+        const giveBtnHtml =
+          quizQuestions.length > 0 && !isPublished
+            ? `<button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-give-quiz="${s.studentCode}">Give to Student (${quizQuestions.length} Qs)</button>`
+            : quizQuestions.length > 0 && isPublished
+              ? `<div style="font-size:0.78rem;font-weight:700;color:var(--teal-dark);text-align:center;padding:6px;border-radius:8px;background:var(--teal-soft);">Sent to Student ✓</div>`
+              : "";
+
+        const savedQsHtml = quizQuestions.length
+          ? quizQuestions
+              .map(
+                (q, qi) => `
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:8px;background:#f4f8f8;border:1px solid var(--line);font-size:0.82rem;">
+                    <div>
+                      <strong>Q${qi + 1}: ${q.q}</strong>
+                      <div class="muted" style="font-size:0.75rem;">Ans: ${q.options[q.correct] || "-"}</div>
+                    </div>
+                    <button type="button" class="btn btn-sm" style="padding:3px 8px;background:#fdecec;color:#c93b3b;" data-del-q="${qi}" data-scode="${s.studentCode}">×</button>
+                  </div>
+                `
+              )
+              .join("")
+          : `<p class="muted" style="font-size:0.8rem;">No questions added for ${selectedDate}.</p>`;
+
+        const quizHtml = `
+          <div style="margin-top:4px;padding:12px;border-radius:12px;background:#ffffff;border:1px solid #d5eaea;display:grid;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:0.84rem;color:var(--teal-dark);">Daily Quiz / Task (${selectedDate})</strong>
+              ${quizStatusBadge}
+            </div>
+            <div style="display:grid;gap:6px;">${savedQsHtml}</div>
+            <div style="display:grid;gap:6px;padding-top:6px;border-top:1px dashed var(--line);">
+              <input type="text" data-q-text="${s.studentCode}" placeholder="Type question..." style="font-size:0.84rem;padding:8px 10px;" />
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <input type="text" data-q-opt0="${s.studentCode}" placeholder="Option A" style="font-size:0.8rem;padding:7px 9px;" />
+                <input type="text" data-q-opt1="${s.studentCode}" placeholder="Option B" style="font-size:0.8rem;padding:7px 9px;" />
+                <input type="text" data-q-opt2="${s.studentCode}" placeholder="Option C" style="font-size:0.8rem;padding:7px 9px;" />
+                <input type="text" data-q-opt3="${s.studentCode}" placeholder="Option D" style="font-size:0.8rem;padding:7px 9px;" />
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select data-q-correct="${s.studentCode}" style="width:auto;padding:6px 10px;font-size:0.8rem;">
+                  <option value="0">Correct: A</option>
+                  <option value="1">Correct: B</option>
+                  <option value="2">Correct: C</option>
+                  <option value="3">Correct: D</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" data-add-q="${s.studentCode}" data-sname="${s.studentName || ""}">+ Add Question</button>
+              </div>
+              ${giveBtnHtml}
+            </div>
+          </div>
+        `;
+
+        const activeTab = activeTabByStudent[s.studentCode] || "hajar";
+        const isOpen = openStudentCodes.has(s.studentCode);
+        const card = document.createElement("div");
+        card.className = `student-item${isOpen ? " open" : ""}`;
+        card.innerHTML = `
+          <button type="button" class="student-head" aria-expanded="${isOpen}">
+            <div>
+              <strong style="font-size:1.02rem;color:var(--ink);">${s.studentName || "-"}</strong>
+              <span class="muted" style="margin-left:6px;">(${s.studentCode || "-"})</span>
+              <div class="muted" style="font-size:0.78rem;margin-top:2px;">${s.course || "-"}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:0.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark);">${pct}%</span>
+              <span style="font-size:0.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg);color:var(--ink);border:1px solid var(--line);">${st}</span>
+              <span class="stu-chevron">▾</span>
+            </div>
+          </button>
+          <div class="student-body">
+            <div class="card-tabs" role="tablist">
+              <button type="button" class="card-tab ${activeTab === "hajar" ? "active" : ""}" data-tab="hajar">Hajar</button>
+              <button type="button" class="card-tab ${activeTab === "progress" ? "active" : ""}" data-tab="progress">Progress</button>
+              <button type="button" class="card-tab ${activeTab === "quiz" ? "active" : ""}" data-tab="quiz">Quiz</button>
+              <button type="button" class="card-tab ${activeTab === "info" ? "active" : ""}" data-tab="info">Class &amp; Info</button>
+            </div>
+
+            <!-- Tab 1: Hajar -->
+            <div class="card-pane ${activeTab === "hajar" ? "active" : ""}" data-pane="hajar">
+              <div class="simple-hajar-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:0.9rem;">Hajar for ${selectedDate}</strong>
+                  <span class="muted" style="font-size:0.8rem;font-weight:700;">Total: ${presentCount}/${stuHistory.length} (${pct}%)</span>
+                </div>
+                <div class="simple-hajar-btns">
+                  <button type="button" ${disabledAttr} class="btn btn-sm ${todayStatus === "Present" ? "btn-primary" : "btn-outline"}" style="${lockStyle}" data-hajar="Present" data-scode="${s.studentCode}" data-sname="${s.studentName || ""}">Present</button>
+                  <button type="button" ${disabledAttr} class="btn btn-sm" style="${todayStatus === "Absent" ? "background:#d64545;color:#fff;" : "background:#fff;color:#d64545;border:1.5px solid #f2c6c6;"}${lockStyle}" data-hajar="Absent" data-scode="${s.studentCode}" data-sname="${s.studentName || ""}">Absent</button>
+                  <button type="button" ${disabledAttr} class="btn btn-sm" style="${todayStatus === "Leave" ? "background:#c99738;color:#fff;" : "background:#fff;color:#9b701d;border:1.5px solid #ecd8ad;"}${lockStyle}" data-hajar="Leave" data-scode="${s.studentCode}" data-sname="${s.studentName || ""}">Leave</button>
+                </div>
+                ${lockBadge || absentBtn ? `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">${lockBadge}${absentBtn}</div>` : ""}
+              </div>
+              <div class="actions-row">
+                ${s.meetLink ? `<a href="${s.meetLink}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Start Class (Meet)</a>` : ""}
+                ${waPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Parent WA</a>` : ""}
+                ${waPhone ? `<a href="tel:+${waPhone}" class="btn btn-outline btn-sm">Call</a>` : ""}
+              </div>
+            </div>
+
+            <!-- Tab 2: Progress -->
+            <div class="card-pane ${activeTab === "progress" ? "active" : ""}" data-pane="progress">
+              ${hifzHtml}
+              <div class="syl-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" data-toggle-syl="${s.studentCode}">
+                    ${openTrackerCodes.has(s.studentCode) ? "Hide Syllabus Tracker ▴" : "Open Syllabus Progress Tracker ▾"}
+                  </button>
+                  <span style="font-size:0.74rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark);">${window.TUBA_SYLLABUS.computeStudentProgressStats(s.course, s.studentCode).pct}%</span>
+                </div>
+                <div data-syl-panel="${s.studentCode}" ${openTrackerCodes.has(s.studentCode) ? "" : "hidden"}></div>
+              </div>
+              <div class="syl-box" data-tutor-report-box="${s.studentCode}"></div>
+            </div>
+
+            <!-- Tab 3: Quiz -->
+            <div class="card-pane ${activeTab === "quiz" ? "active" : ""}" data-pane="quiz">
+              ${quizHtml}
+            </div>
+
+            <!-- Tab 4: Class & Info -->
+            <div class="card-pane ${activeTab === "info" ? "active" : ""}" data-pane="info">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">Enrollment Status</span>
+                <select data-stu-status="${s._idx}" style="width:auto;padding:6px 10px;font-size:0.82rem;font-weight:700;">
+                  <option value="Pending" ${st === "Pending" ? "selected" : ""}>Pending</option>
+                  <option value="Contacted" ${st === "Contacted" ? "selected" : ""}>Contacted</option>
+                  <option value="Enrolled" ${st === "Enrolled" ? "selected" : ""}>Enrolled</option>
+                  <option value="Active" ${st === "Active" ? "selected" : ""}>Active</option>
+                </select>
+              </div>
+              <div class="student-meta">
+                <div>Course: <strong>${s.course || "-"}</strong></div>
+                <div>Weekly Plan: <strong>${s.plan || "-"}</strong></div>
+                <div>Age Group: <strong>${s.ageGroup || "-"}</strong></div>
+                <div>Country: <strong>${s.country || s.timezone || "-"}</strong></div>
+                <div>Parent Phone: <strong>${s.phone || "-"}</strong></div>
+              </div>
+              <div class="note-row">
+                <label>Google Meet Link</label>
+                <input type="url" data-stu-meet="${s._idx}" value="${s.meetLink || ""}" placeholder="https://meet.google.com/xxx-xxxx-xxx" />
+              </div>
+              <div class="note-row">
+                <label>Class Timing / Progress Note</label>
+                <textarea rows="2" data-stu-note="${s._idx}" placeholder="e.g., Mon/Wed/Fri 6:30 PM IST, started Qaida Lesson 1...">${s.tutorNote || ""}</textarea>
+              </div>
+              <div class="actions-row">
+                <button type="button" class="btn btn-primary btn-sm" data-save-note="${s._idx}">Save Details</button>
+                ${s.meetLink ? `<a href="${s.meetLink}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Start Class</a>` : ""}
+                ${s.meetLink && waPhone ? `<a href="https://wa.me/${waPhone}?text=${encodeURIComponent(`Assalamu Alaikum,\n\nYour Qur'an class link for ${s.studentName || "your child"}:\n${s.meetLink}\n\nPlease join on time. JazakAllahu Khair.`)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Send Meet Link (WA)</a>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+        card.querySelectorAll("[data-tab]").forEach((tabBtn) => {
+          tabBtn.addEventListener("click", () => {
+            const target = tabBtn.dataset.tab;
+            activeTabByStudent[s.studentCode] = target;
+            card.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b === tabBtn));
+            card.querySelectorAll("[data-pane]").forEach((p) => p.classList.toggle("active", p.dataset.pane === target));
+          });
+        });
+        const headBtn = card.querySelector(".student-head");
+        headBtn.addEventListener("click", () => {
+          const nowOpen = card.classList.toggle("open");
+          headBtn.setAttribute("aria-expanded", String(nowOpen));
+          if (nowOpen) openStudentCodes.add(s.studentCode);
+          else openStudentCodes.delete(s.studentCode);
+        });
+        const sylToggleBtn = card.querySelector(`[data-toggle-syl="${s.studentCode}"]`);
+        const sylPanel = card.querySelector(`[data-syl-panel="${s.studentCode}"]`);
+        if (openTrackerCodes.has(s.studentCode) && sylPanel) {
+          renderUsthadhSyllabusEditor(sylPanel, s.course, s.studentCode);
+        }
+        if (sylToggleBtn && sylPanel) {
+          sylToggleBtn.addEventListener("click", () => {
+            const willOpen = sylPanel.hidden;
+            sylPanel.hidden = !willOpen;
+            if (willOpen) {
+              openTrackerCodes.add(s.studentCode);
+              sylToggleBtn.textContent = "Hide Syllabus Tracker ▴";
+              renderUsthadhSyllabusEditor(sylPanel, s.course, s.studentCode);
+            } else {
+              openTrackerCodes.delete(s.studentCode);
+              sylToggleBtn.textContent = "Open Syllabus Progress Tracker ▾";
+            }
+          });
+        }
+
+        // Monthly Parent Progress Report Box
+        const repBox = card.querySelector(`[data-tutor-report-box="${s.studentCode}"]`);
+        if (repBox && window.TUBA_REPORTS) {
+          let selMonth = window.TUBA_REPORTS.getCurrentMonth();
+          function drawTutorReportBox() {
+            const stats = window.TUBA_REPORTS.buildMonthlyStats(s, selMonth);
+            const savedRep = window.TUBA_REPORTS.getReport(s.studentCode, selMonth) || {};
+            const acc = savedRep.accuracy || "Good";
+            const waText = encodeURIComponent(window.TUBA_REPORTS.buildWhatsAppReportText(s, stats, savedRep));
+            repBox.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:0.86rem;color:var(--teal-dark);">Monthly Parent Report</strong>
+                <input type="month" value="${selMonth}" data-rep-month style="width:auto;padding:5px 8px;font-size:0.8rem;" />
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:0.76rem;">
+                <div style="background:var(--bg);padding:8px;border-radius:8px;border:1px solid var(--line);">
+                  <span class="muted">Attendance</span><strong style="display:block;font-size:0.9rem;">${stats.attendance.pct}% (${stats.attendance.present}/${stats.attendance.total})</strong>
+                </div>
+                <div style="background:var(--bg);padding:8px;border-radius:8px;border:1px solid var(--line);">
+                  <span class="muted">Progress</span><strong style="display:block;font-size:0.9rem;">${stats.syllabus.pct}%</strong>
+                </div>
+                <div style="background:var(--bg);padding:8px;border-radius:8px;border:1px solid var(--line);">
+                  <span class="muted">Quiz Avg</span><strong style="display:block;font-size:0.9rem;">${stats.quiz.count ? `${stats.quiz.avgPct}%` : "—"}</strong>
+                </div>
+              </div>
+              <div class="note-row">
+                <label>Tajweed / Recitation Accuracy</label>
+                <select data-rep-acc>
+                  <option value="Excellent" ${acc === "Excellent" ? "selected" : ""}>Excellent</option>
+                  <option value="Good" ${acc === "Good" ? "selected" : ""}>Good</option>
+                  <option value="Needs Practice" ${acc === "Needs Practice" ? "selected" : ""}>Needs Practice</option>
+                </select>
+              </div>
+              <div class="note-row">
+                <label>Next Month's Goal</label>
+                <input type="text" data-rep-goal value="${(savedRep.nextGoal || "").replace(/"/g, "&quot;")}" placeholder="e.g., Complete Surah Al-Mulk & Madd rules" />
+              </div>
+              <div class="note-row">
+                <label>Remark for Parent</label>
+                <textarea rows="2" data-rep-remark placeholder="Short encouraging remark...">${savedRep.remark || ""}</textarea>
+              </div>
+              <div class="actions-row">
+                <button type="button" class="btn btn-primary btn-sm" data-rep-save>Save Report</button>
+                <button type="button" class="btn btn-outline btn-sm" data-rep-png>Download PNG</button>
+                ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Send Report (WA)</a>` : ""}
+              </div>
+            `;
+            repBox.querySelector("[data-rep-month]").addEventListener("change", (ev) => {
+              selMonth = ev.target.value || window.TUBA_REPORTS.getCurrentMonth();
+              drawTutorReportBox();
+            });
+            repBox.querySelector("[data-rep-save]").addEventListener("click", (ev) => {
+              window.TUBA_REPORTS.saveReport({
+                studentCode: s.studentCode,
+                studentName: s.studentName || "",
+                month: selMonth,
+                accuracy: repBox.querySelector("[data-rep-acc]").value,
+                nextGoal: repBox.querySelector("[data-rep-goal]").value,
+                remark: repBox.querySelector("[data-rep-remark]").value,
+                updatedBy: tutor.name || "Usthadh"
+              });
+              drawTutorReportBox();
+              const b = repBox.querySelector("[data-rep-save]");
+              if (b) { b.textContent = "Saved ✓"; setTimeout(() => { b.textContent = "Save Report"; }, 1600); }
+            });
+            repBox.querySelector("[data-rep-png]").addEventListener("click", () => {
+              const curRep = {
+                accuracy: repBox.querySelector("[data-rep-acc]").value,
+                nextGoal: repBox.querySelector("[data-rep-goal]").value,
+                remark: repBox.querySelector("[data-rep-remark]").value
+              };
+              window.TUBA_REPORTS.downloadReportCardPng(s, stats, curRep);
+            });
+          }
+          drawTutorReportBox();
+        }
+        listEl.appendChild(card);
+      });
+
+      listEl.querySelectorAll("[data-hajar]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const status = btn.dataset.hajar;
+          const scode = btn.dataset.scode;
+          const sname = btn.dataset.sname;
+          saveAttendanceEntry({
+            studentCode: scode,
+            studentName: sname,
+            tutorCode: tutor.code,
+            tutorName: tutor.name,
+            date: selectedDate,
+            status
+          });
+          renderDashboard(tutor);
+        });
+      });
+
+      listEl.querySelectorAll("[data-stu-status]").forEach((sel) => {
+        sel.addEventListener("change", () => {
+          const allItems = getAdmissions();
+          allItems[Number(sel.dataset.stuStatus)].status = sel.value;
+          localStorage.setItem(ADMISSIONS_KEY, JSON.stringify(allItems));
+          renderDashboard(tutor);
+        });
+      });
+
+      listEl.querySelectorAll("[data-save-hifz]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const scode = btn.dataset.saveHifz;
+          const sname = btn.dataset.sname;
+          const scourse = btn.dataset.scourse;
+          const surah = listEl.querySelector(`[data-hifz-surah="${scode}"]`)?.value.trim() || "";
+          const sabaq = listEl.querySelector(`[data-hifz-sabaq="${scode}"]`)?.value.trim() || "";
+          const thakrar = listEl.querySelector(`[data-hifz-thakrar="${scode}"]`)?.value.trim() || "";
+          const murajaah = listEl.querySelector(`[data-hifz-murajaah="${scode}"]`)?.value.trim() || "";
+          const grade = listEl.querySelector(`[data-hifz-grade="${scode}"]`)?.value || "Good";
+          const ok = saveHifzEntry({
+            studentCode: scode,
+            studentName: sname,
+            course: scourse,
+            tutorCode: tutor.code,
+            tutorName: tutor.name,
+            date: selectedDate,
+            surah,
+            sabaq,
+            thakrar,
+            murajaah,
+            grade
+          });
+          if (ok) {
+            btn.textContent = "Saved ✓";
+            setTimeout(() => { btn.textContent = "Save Progress"; }, 1600);
+          } else {
+            alert("This progress entry is locked (24h passed) or uses a future date.");
+          }
+        });
+      });
+
+      listEl.querySelectorAll("[data-add-q]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const scode = btn.dataset.addQ;
+          const sname = btn.dataset.sname;
+          const qText = listEl.querySelector(`[data-q-text="${scode}"]`)?.value.trim() || "";
+          const opt0 = listEl.querySelector(`[data-q-opt0="${scode}"]`)?.value.trim() || "";
+          const opt1 = listEl.querySelector(`[data-q-opt1="${scode}"]`)?.value.trim() || "";
+          const opt2 = listEl.querySelector(`[data-q-opt2="${scode}"]`)?.value.trim() || "";
+          const opt3 = listEl.querySelector(`[data-q-opt3="${scode}"]`)?.value.trim() || "";
+          const correct = Number(listEl.querySelector(`[data-q-correct="${scode}"]`)?.value || 0);
+          if (!qText || !opt0 || !opt1) {
+            alert("Please enter the question and at least Option A & Option B.");
+            return;
+          }
+          const options = [opt0, opt1, opt2, opt3].filter(Boolean);
+          const safeCorrect = Math.min(correct, options.length - 1);
+          const existing = getQuizzes().find((q) => q.studentCode === scode && q.date === selectedDate);
+          const qs = existing && Array.isArray(existing.questions) ? existing.questions.slice() : [];
+          qs.push({ q: qText, options, correct: safeCorrect });
+          saveQuizForStudent(scode, sname, tutor.code, selectedDate, qs, false);
+          renderDashboard(tutor);
+        });
+      });
+
+      listEl.querySelectorAll("[data-del-q]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const scode = btn.dataset.scode;
+          const qIdx = Number(btn.dataset.delQ);
+          const existing = getQuizzes().find((q) => q.studentCode === scode && q.date === selectedDate);
+          if (!existing) return;
+          const qs = existing.questions.slice();
+          qs.splice(qIdx, 1);
+          saveQuizForStudent(scode, existing.studentName || "", tutor.code, selectedDate, qs, false);
+          renderDashboard(tutor);
+        });
+      });
+
+      listEl.querySelectorAll("[data-give-quiz]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const scode = btn.dataset.giveQuiz;
+          const existing = getQuizzes().find((q) => q.studentCode === scode && q.date === selectedDate);
+          if (!existing || !existing.questions.length) return;
+          saveQuizForStudent(scode, existing.studentName || "", tutor.code, selectedDate, existing.questions, true);
+          renderDashboard(tutor);
+        });
+      });
+
+      listEl.querySelectorAll("[data-save-note]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.saveNote);
+          const noteEl = listEl.querySelector(`[data-stu-note="${idx}"]`);
+          const meetEl = listEl.querySelector(`[data-stu-meet="${idx}"]`);
+          const allItems = getAdmissions();
+          let newMeet = meetEl ? meetEl.value.trim() : "";
+          if (newMeet && !/^https?:\/\//i.test(newMeet)) newMeet = `https://${newMeet}`;
+          const prevMeet = (allItems[idx].meetLink || "").trim();
+          allItems[idx].tutorNote = noteEl.value.trim();
+          allItems[idx].meetLink = newMeet;
+          if (newMeet && newMeet !== prevMeet) {
+            allItems[idx].meetUpdatedAt = new Date().toISOString();
+          } else if (!newMeet) {
+            allItems[idx].meetUpdatedAt = "";
+          }
+          localStorage.setItem(ADMISSIONS_KEY, JSON.stringify(allItems));
+          renderDashboard(tutor);
+        });
+      });
+    }
+
+    document.getElementById("tutorStudentSearch").addEventListener("input", () => {
+      if (activeTutor) renderDashboard(activeTutor);
+    });
+
+    document.getElementById("hajarDate").addEventListener("change", (e) => {
+      const todayIso = getTodayISO();
+      if (e.target.value > todayIso) {
+        e.target.value = todayIso;
+        alert("Future dates are not allowed for attendance.");
+      }
+      if (activeTutor) renderDashboard(activeTutor);
+    });
+
+    let pendingAuthTutor = null;
+
+    function updateTutorRecord(tutorCode, patch) {
+      const norm = (tutorCode || "").trim().toUpperCase();
+      const list = getTutors();
+      const idx = list.findIndex((t) => (t.code || "").toUpperCase() === norm);
+      if (idx >= 0) {
+        list[idx] = { ...list[idx], ...patch };
+        localStorage.setItem(TUTORS_KEY, JSON.stringify(list));
+        return list[idx];
+      }
+      return null;
+    }
+
+    function resetTutorLoginForms() {
+      pendingAuthTutor = null;
+      document.getElementById("loginForm").hidden = false;
+      document.getElementById("createTutorPwForm").hidden = true;
+      document.getElementById("enterTutorPwForm").hidden = true;
+      document.getElementById("createTutorPwError").hidden = true;
+      document.getElementById("enterTutorPwError").hidden = true;
+      document.getElementById("tutorLoginSubtitle").textContent =
+        "Enter your Usthadh Code (sent by TUBA Admin) to view your assigned students.";
+    }
+
+    function openTutorAuthStep(tutor) {
+      pendingAuthTutor = tutor;
+      document.getElementById("loginError").hidden = true;
+      document.getElementById("loginForm").hidden = true;
+      if (window.TUBA_AUTH.hasPassword(tutor)) {
+        document.getElementById("enterPwTutorName").textContent = tutor.name || "Usthadh";
+        document.getElementById("enterPwTutorCode").textContent = tutor.code;
+        document.getElementById("enterTutorPw").value = "";
+        document.getElementById("enterTutorPwError").hidden = true;
+        document.getElementById("enterTutorPwForm").hidden = false;
+        document.getElementById("tutorLoginSubtitle").textContent = "Enter your password to open your dashboard.";
+      } else {
+        document.getElementById("createPwTutorName").textContent = tutor.name || "Usthadh";
+        document.getElementById("newTutorPw").value = "";
+        document.getElementById("confirmTutorPw").value = "";
+        document.getElementById("createTutorPwError").hidden = true;
+        document.getElementById("createTutorPwForm").hidden = false;
+        document.getElementById("tutorLoginSubtitle").textContent = "First-time login: create your own password.";
+      }
+    }
+
+    function showTutorSettingsLoggedIn(isIn) {
+      document.getElementById("tutorSettingsAuthBox").hidden = !isIn;
+      document.getElementById("tutorSettingsGuestMsg").hidden = isIn;
+      if (isIn) document.getElementById("topSettingsBtn").hidden = false;
+    }
+
+    document.getElementById("createTutorPwBackBtn").addEventListener("click", resetTutorLoginForms);
+    document.getElementById("enterTutorPwBackBtn").addEventListener("click", resetTutorLoginForms);
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const found = findTutor(document.getElementById("tutorCodeInput").value);
+      if (!found) {
+        document.getElementById("loginError").hidden = false;
+        return;
+      }
+      openTutorAuthStep(found);
+    });
+
+    document.getElementById("createTutorPwForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingAuthTutor) return;
+      const pw = document.getElementById("newTutorPw").value;
+      const cf = document.getElementById("confirmTutorPw").value;
+      const errEl = document.getElementById("createTutorPwError");
+      const err = window.TUBA_AUTH.validateNewPassword(pw, cf);
+      if (err) {
+        errEl.textContent = err;
+        errEl.hidden = false;
+        return;
+      }
+      errEl.hidden = true;
+      const pwRec = await window.TUBA_AUTH.createPasswordRecord(pw);
+      const updated = updateTutorRecord(pendingAuthTutor.code, pwRec) || { ...pendingAuthTutor, ...pwRec };
+      resetTutorLoginForms();
+      showTutorSettingsLoggedIn(true);
+      renderDashboard(updated);
+    });
+
+    document.getElementById("enterTutorPwForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingAuthTutor) return;
+      const pw = document.getElementById("enterTutorPw").value;
+      const ok = await window.TUBA_AUTH.verifyPasswordRecord(pendingAuthTutor, pw);
+      const errEl = document.getElementById("enterTutorPwError");
+      if (!ok) {
+        errEl.hidden = false;
+        return;
+      }
+      errEl.hidden = true;
+      const tut = pendingAuthTutor;
+      resetTutorLoginForms();
+      showTutorSettingsLoggedIn(true);
+      renderDashboard(tut);
+    });
+
+    document.getElementById("changeTutorPwForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeTutor) return;
+      const cur = document.getElementById("curTutorPwChange").value;
+      const nw = document.getElementById("newTutorPwChange").value;
+      const cf = document.getElementById("confirmTutorPwChange").value;
+      const msgEl = document.getElementById("changeTutorPwMsg");
+      const ok = await window.TUBA_AUTH.verifyPasswordRecord(activeTutor, cur);
+      if (!ok) {
+        msgEl.style.color = "#d64545";
+        msgEl.textContent = "Current password is incorrect.";
+        msgEl.hidden = false;
+        return;
+      }
+      const err = window.TUBA_AUTH.validateNewPassword(nw, cf);
+      if (err) {
+        msgEl.style.color = "#d64545";
+        msgEl.textContent = err;
+        msgEl.hidden = false;
+        return;
+      }
+      const pwRec = await window.TUBA_AUTH.createPasswordRecord(nw);
+      activeTutor = updateTutorRecord(activeTutor.code, pwRec) || { ...activeTutor, ...pwRec };
+      document.getElementById("changeTutorPwForm").reset();
+      msgEl.style.color = "#0c7e7e";
+      msgEl.textContent = "Password updated successfully!";
+      msgEl.hidden = false;
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById("dashboardView").hidden = true;
+      document.getElementById("loginView").hidden = false;
+      document.getElementById("changeTutorPwForm")?.reset();
+      const msgEl = document.getElementById("changeTutorPwMsg");
+      if (msgEl) msgEl.hidden = true;
+      showTutorSettingsLoggedIn(false);
+      resetTutorLoginForms();
+    });
+
+    // Check URL ?code=UST-XXXX first, then saved session
+    const params = new URLSearchParams(window.location.search);
+    const urlCode = params.get("code");
+    if (urlCode) {
+      document.getElementById("tutorCodeInput").value = urlCode.toUpperCase();
+      const found = findTutor(urlCode);
+      if (found) openTutorAuthStep(found);
+    } else {
+      const saved = localStorage.getItem(SESSION_KEY);
+      if (saved) {
+        const found = findTutor(saved);
+        if (found && window.TUBA_AUTH.hasPassword(found)) {
+          showTutorSettingsLoggedIn(true);
+          renderDashboard(found);
+        } else if (found) {
+          document.getElementById("tutorCodeInput").value = found.code;
+          openTutorAuthStep(found);
+        }
+      }
+    }
+
+    // PWA Install
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    let deferredPrompt = null;
+    const installHint = document.getElementById("installHint");
+    const installAppBtn = document.getElementById("installAppBtn");
+    const topInstallBtn = document.getElementById("topInstallBtn");
+    const topHomeBtn = document.getElementById("topHomeBtn");
+    const topSettingsBtn = document.getElementById("topSettingsBtn");
+    const settingsModal = document.getElementById("settingsModal");
+
+    function applyInstalledHeaderState() {
+      if (installAppBtn) installAppBtn.hidden = true;
+      if (topInstallBtn) topInstallBtn.hidden = true;
+      if (topHomeBtn) topHomeBtn.hidden = true;
+      if (installHint) installHint.hidden = true;
+      if (topSettingsBtn) topSettingsBtn.hidden = false;
+    }
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+    if (isStandalone) applyInstalledHeaderState();
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      applyInstalledHeaderState();
+    });
+
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          applyInstalledHeaderState();
+        }
+        deferredPrompt = null;
+      } else {
+        installHint.hidden = false;
+        if (document.getElementById("loginView").hidden) {
+          alert("On iPhone: tap Share → Add to Home Screen. On Android: tap browser menu → Install App.");
+        }
+      }
+    }
+
+    installAppBtn.addEventListener("click", triggerInstall);
+    topInstallBtn.addEventListener("click", triggerInstall);
+
+    topSettingsBtn.addEventListener("click", () => { settingsModal.hidden = false; });
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => { settingsModal.hidden = true; });
+    settingsModal.addEventListener("click", (e) => { if (e.target === settingsModal) settingsModal.hidden = true; });
+  </script>
+</body>
+</html>

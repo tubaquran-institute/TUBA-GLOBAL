@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TUBA — Global Quranic Institute</title>
+  <meta name="description" content="TUBA Global Quranic Institute offers 1-on-1 live online Quran classes with certified tutors exclusively for kids worldwide." />
+  <meta name="theme-color" content="#12a5a5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="TUBA Global Quranic Institute">
+        <img src="assets/logo.png" alt="TUBA Global Quranic Institute Logo" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#courses">Courses</a>
+        <a href="#features">Why TUBA</a>
+        <a href="#plans">Plans</a>
+        <a href="#contact">Contact</a>
+        <a href="student.html">Student Login</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-primary" data-open-modal="trial">Enroll Now</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg-pattern" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Live 1-on-1 Online Quran Classes Worldwide
+          </div>
+          <h1>Learn the Holy Qur'an with <span class="text-teal">Clarity, Tajweed &amp; Heart</span></h1>
+          <p class="hero-subtitle">
+            Structured online Quranic education exclusively for kids. Learn from certified tutors in flexible timings across India, GCC, UK, US &amp; beyond.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" data-open-modal="trial">Enroll Now</button>
+            <a href="#courses" class="btn btn-outline btn-lg">Explore Courses</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>1-on-1</strong>
+              <span>Live Sessions</span>
+            </div>
+            <div class="stat">
+              <strong>Flexible</strong>
+              <span>Global Timings</span>
+            </div>
+            <div class="stat">
+              <strong>Kids Only</strong>
+              <span>Structured Levels</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="verse-card">
+            <div class="verse-header">
+              <span class="pill">Daily Inspiration</span>
+              <span class="verse-ref">Surah Al-Qamar · 54:17</span>
+            </div>
+            <p class="arabic-text" dir="rtl" lang="ar">
+              وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ
+            </p>
+            <p class="verse-translation">
+              “And We have certainly made the Qur'an easy for remembrance, so is there any who will remember?”
+            </p>
+          </div>
+
+          <div class="mini-grid">
+            <div class="info-tile">
+              <span class="tile-label">Languages</span>
+              <strong>English · Malayalam · Arabic</strong>
+            </div>
+            <div class="info-tile accent">
+              <span class="tile-label">Admissions Open</span>
+              <strong>Flexible Global Slots</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses -->
+    <section class="section" id="courses">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Our Curriculum</span>
+          <h2>Courses Designed for Every Stage</h2>
+          <p>From a child's first Arabic letter to complete Hifz and advanced Tajweed mastery.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter courses">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Courses</button>
+          <button class="filter-btn" data-filter="kids" role="tab" aria-selected="false">Kids</button>
+          <button class="filter-btn" data-filter="memorization" role="tab" aria-selected="false">Memorization</button>
+        </div>
+
+        <div class="course-grid" id="courseGrid">
+          <article class="course-card" data-category="kids">
+            <div class="course-media">
+              <img src="assets/course-reading.svg" alt="Basic Qur'an Reading" loading="lazy" />
+            </div>
+            <div class="course-top">
+              <span class="course-tag">Foundation</span>
+              <span class="course-duration">Beginners</span>
+            </div>
+            <h3>Basic Qur'an Reading</h3>
+            <p>Learn Arabic alphabets, pronunciation (Makharij), and step-by-step reading with confidence.</p>
+            <ul class="course-list">
+              <li>Letter recognition &amp; articulation</li>
+              <li>Harakat, Tanween &amp; joining letters</li>
+              <li>Ideal for young beginners</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-enroll="Basic Qur'an Reading">Enroll Now</button>
+          </article>
+
+          <article class="course-card featured" data-category="kids">
+            <div class="course-media">
+              <img src="assets/course-tajweed.svg" alt="Qur'an Recitation and Tajweed" loading="lazy" />
+            </div>
+            <div class="course-top">
+              <span class="course-tag teal">Most Popular</span>
+              <span class="course-duration">All Levels</span>
+            </div>
+            <h3>Qur'an Recitation &amp; Tajweed</h3>
+            <p>Refine your recitation with practical Tajweed rules—Noon &amp; Meem Sakinah, Madd, Ghunnah, and Qalqalah.</p>
+            <ul class="course-list">
+              <li>Accurate Makharij &amp; fluency</li>
+              <li>Practical Tajweed in every verse</li>
+              <li>Personalized correction notes</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-enroll="Qur'an Recitation & Tajweed">Enroll Now</button>
+          </article>
+
+          <article class="course-card" data-category="memorization kids">
+            <div class="course-media">
+              <img src="assets/course-hifz.svg" alt="Complete Qur'an Memorization" loading="lazy" />
+            </div>
+            <div class="course-top">
+              <span class="course-tag">Hifz</span>
+              <span class="course-duration">Custom Pace</span>
+            </div>
+            <h3>Complete Qur'an Memorization</h3>
+            <p>Structured Hifz program for the complete Holy Qur'an with dedicated daily revision.</p>
+            <ul class="course-list">
+              <li>Sabaq, Thakrar &amp; Muraja'ah tracking</li>
+              <li>Retention tests every month</li>
+              <li>Certified Hafiz tutors</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-enroll="Complete Qur'an Memorization">Enroll Now</button>
+          </article>
+
+          <article class="course-card" data-category="memorization kids">
+            <div class="course-media">
+              <img src="assets/course-surahs.svg" alt="Memorization of Key Surahs" loading="lazy" />
+            </div>
+            <div class="course-top">
+              <span class="course-tag">Selected Surahs</span>
+              <span class="course-duration">Flexible</span>
+            </div>
+            <h3>Memorization of Key Surahs</h3>
+            <p>Memorize Juz Amma and essential Surahs like Ya-Sin, Al-Mulk, Al-Kahf &amp; Ar-Rahman.</p>
+            <ul class="course-list">
+              <li>Short &amp; important daily Surahs</li>
+              <li>Easy revision schedule</li>
+              <li>Perfect for school-going kids</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-enroll="Memorization of Key Surahs">Enroll Now</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Why Choose TUBA</span>
+          <h2>Personal Guidance. Modern Convenience.</h2>
+          <p>Everything parents need for their child's consistent, meaningful Qur'anic progress.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">01</div>
+            <h3>1-on-1 Live Classes</h3>
+            <p>Every student gets undivided attention from their dedicated tutor—no crowded group rooms.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Certified Tutors</h3>
+            <p>Learn with experienced, verified tutors comfortable in English, Malayalam, and Arabic.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Flexible Global Schedule</h3>
+            <p>Book morning, evening, or weekend slots tailored to IST, GST, GMT, EST, and other time zones.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">04</div>
+            <h3>Parent Progress Reports</h3>
+            <p>Clear monthly updates covering attendance, completed Surahs, Tajweed accuracy, and next goals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans -->
+    <section class="section" id="plans">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Flexible Plans</span>
+          <h2>Choose a Weekly Rhythm That Fits You</h2>
+          <p>Choose a weekly schedule that fits your child's routine. Fees are finalized based on region and class length.</p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card">
+            <span class="course-tag">Weekend / Light</span>
+            <h3>2 Days / Week</h3>
+            <p class="plan-sub">8 Live 1-on-1 Classes / Month</p>
+            <ul class="course-list">
+              <li>30-minute personalized sessions</li>
+              <li>Dedicated certified tutor</li>
+              <li>Monthly progress summary</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-plan="2 Days / Week">Request Details</button>
+          </article>
+
+          <article class="plan-card featured">
+            <span class="course-tag teal">Recommended</span>
+            <h3>3 Days / Week</h3>
+            <p class="plan-sub">12 Live 1-on-1 Classes / Month</p>
+            <ul class="course-list">
+              <li>30 or 45-minute live sessions</li>
+              <li>Steady Tajweed &amp; Hifz progress</li>
+              <li>Parent feedback &amp; revision plans</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-plan="3 Days / Week">Enroll Now</button>
+          </article>
+
+          <article class="plan-card">
+            <span class="course-tag">Intensive Hifz</span>
+            <h3>5 Days / Week</h3>
+            <p class="plan-sub">20 Live 1-on-1 Classes / Month</p>
+            <ul class="course-list">
+              <li>Ideal for fast-track Hifz students</li>
+              <li>Daily Sabaq, Thakrar &amp; Muraja'ah</li>
+              <li>Priority flexible rescheduling</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-plan="5 Days / Week">Request Details</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow light">Begin Today</span>
+          <h2>Ready to Enroll Your Child?</h2>
+          <p>
+            Submit an admission inquiry with TUBA Global Quranic Institute. Our coordinator will match your child with the right tutor and schedule.
+          </p>
+          <div class="contact-details">
+            <div>
+              <span>WhatsApp / Phone</span>
+              <strong><a href="tel:+919544665753">+91 95446 65753</a> · <a href="https://wa.me/919544665753" target="_blank" rel="noopener">WhatsApp</a></strong>
+            </div>
+            <div>
+              <span>WhatsApp / Phone</span>
+              <strong><a href="tel:+917034648647">+91 70346 48647</a> · <a href="https://wa.me/917034648647" target="_blank" rel="noopener">WhatsApp</a></strong>
+            </div>
+            <div><span>Email</span><strong><a href="mailto:tubaquraninstitute@gmail.com">tubaquraninstitute@gmail.com</a></strong></div>
+            <div><span>Availability</span><strong>Mon – Sun · Flexible Global Time Zones</strong></div>
+          </div>
+        </div>
+
+        <div class="cta-box">
+          <h3>Quick Enrollment Request</h3>
+          <p>Takes less than 1 minute. We'll reach out with available time slots.</p>
+          <button class="btn btn-primary btn-lg btn-block" data-open-modal="trial">Open Admission Form</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="TUBA Global Quranic Institute" class="footer-logo" />
+        <p>Spreading authentic Qur'anic knowledge globally with clarity, compassion, and excellence.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#courses">Courses</a>
+        <a href="#features">Why TUBA</a>
+        <a href="#plans">Plans</a>
+        <a href="student.html">Student Portal</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> TUBA — Global Quranic Institute. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Admission Modal -->
+  <div class="modal-backdrop" id="trialModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal modal-redesign">
+      <div class="modal-hero">
+        <div class="modal-hero-top">
+          <div class="modal-brand-pill">
+            <img src="assets/logo.png" alt="TUBA" />
+          </div>
+          <button type="button" class="modal-close-light" id="closeModal" aria-label="Close modal">&times;</button>
+        </div>
+        <div id="modalHeroText">
+          <span class="modal-hero-eyebrow">Admission Open · Kids &amp; Teens</span>
+          <h2 id="modalTitle">Enroll Your Child</h2>
+          <p class="modal-hero-sub" id="modalSubtitle">Takes less than 1 minute to get your Student Code.</p>
+        </div>
+        <div class="modal-stepper" id="modalStepper" aria-label="Enrollment progress">
+          <div class="step-item active" data-step-indicator="1">
+            <span class="step-num">1</span>
+            <span class="step-label">Child &amp; Course</span>
+          </div>
+          <div class="step-line" id="stepLine"></div>
+          <div class="step-item" data-step-indicator="2">
+            <span class="step-num">2</span>
+            <span class="step-label">Contact Info</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div id="modalFormView">
+          <form id="trialForm" class="trial-form">
+            <!-- Step 1: Child & Course -->
+            <div class="form-step active" id="formStep1">
+              <div class="field-group">
+                <label class="field-label" for="studentNameInput">Student Name <span class="req">*</span></label>
+                <input type="text" id="studentNameInput" name="studentName" required placeholder="e.g., Muhammed Razi" autocomplete="name" />
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Age Group <span class="req">*</span></span>
+                <select name="ageGroup" id="ageGroupSelect" required class="sr-only-select" tabindex="-1" aria-hidden="true">
+                  <option value="">Select age</option>
+                  <option value="Kids (5–10)">Kids (5–10)</option>
+                  <option value="Teens (11–17)">Teens (11–17)</option>
+                </select>
+                <div class="choice-grid choice-grid-2" id="ageChoiceGrid">
+                  <button type="button" class="choice-card" data-age-value="Kids (5–10)">
+                    <span class="choice-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                    </span>
+                    <span class="choice-text">
+                      <strong>Kids</strong>
+                      <small>5 – 10 Years</small>
+                    </span>
+                  </button>
+                  <button type="button" class="choice-card" data-age-value="Teens (11–17)">
+                    <span class="choice-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M6 10v5c0 2 2.7 4 6 4s6-2 6-4v-5"/></svg>
+                    </span>
+                    <span class="choice-text">
+                      <strong>Teens</strong>
+                      <small>11 – 17 Years</small>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Select Course <span class="req">*</span></span>
+                <select name="course" id="courseSelect" required class="sr-only-select" tabindex="-1" aria-hidden="true">
+                  <option value="Basic Qur'an Reading">Basic Qur'an Reading</option>
+                  <option value="Qur'an Recitation & Tajweed">Qur'an Recitation &amp; Tajweed</option>
+                  <option value="Complete Qur'an Memorization">Complete Qur'an Memorization</option>
+                  <option value="Memorization of Key Surahs">Memorization of Key Surahs</option>
+                </select>
+                <div class="choice-grid choice-grid-2 course-choice-grid" id="courseChoiceGrid">
+                  <button type="button" class="choice-card selected" data-course-value="Basic Qur'an Reading">
+                    <span class="choice-badge-dot"></span>
+                    <span class="choice-text">
+                      <strong>Basic Reading</strong>
+                      <small>Foundation</small>
+                    </span>
+                  </button>
+                  <button type="button" class="choice-card" data-course-value="Qur'an Recitation & Tajweed">
+                    <span class="choice-badge-dot"></span>
+                    <span class="choice-text">
+                      <strong>Recitation &amp; Tajweed</strong>
+                      <small>Most Popular</small>
+                    </span>
+                  </button>
+                  <button type="button" class="choice-card" data-course-value="Complete Qur'an Memorization">
+                    <span class="choice-badge-dot"></span>
+                    <span class="choice-text">
+                      <strong>Complete Hifz</strong>
+                      <small>30 Juz Program</small>
+                    </span>
+                  </button>
+                  <button type="button" class="choice-card" data-course-value="Memorization of Key Surahs">
+                    <span class="choice-badge-dot"></span>
+                    <span class="choice-text">
+                      <strong>Key Surahs</strong>
+                      <small>29 Selected</small>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Weekly Plan</span>
+                <select name="plan" id="planSelect" class="sr-only-select" tabindex="-1" aria-hidden="true">
+                  <option value="2 Days / Week">2 Days / Week</option>
+                  <option value="3 Days / Week" selected>3 Days / Week</option>
+                  <option value="5 Days / Week">5 Days / Week</option>
+                </select>
+                <div class="plan-pills" id="planChoiceGrid">
+                  <button type="button" class="plan-pill" data-plan-value="2 Days / Week">
+                    <strong>2 Days</strong>
+                    <small>/ week</small>
+                  </button>
+                  <button type="button" class="plan-pill selected" data-plan-value="3 Days / Week">
+                    <span class="pill-rec">Best</span>
+                    <strong>3 Days</strong>
+                    <small>/ week</small>
+                  </button>
+                  <button type="button" class="plan-pill" data-plan-value="5 Days / Week">
+                    <strong>5 Days</strong>
+                    <small>/ week</small>
+                  </button>
+                </div>
+              </div>
+
+              <p class="step-error" id="step1Error" hidden></p>
+
+              <div class="modal-footer-actions">
+                <button type="button" class="btn btn-primary btn-lg btn-block" id="nextStepBtn">Continue to Contact Info →</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Contact Info -->
+            <div class="form-step" id="formStep2" hidden>
+              <div class="selection-recap" id="selectionRecap">
+                <div>
+                  <strong id="recapStudent">Student</strong>
+                  <span id="recapMeta">Course · Plan</span>
+                </div>
+                <button type="button" class="recap-edit-btn" id="backStepBtnTop">Edit</button>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="phoneInput">WhatsApp / Phone <span class="req">*</span></label>
+                <input type="tel" id="phoneInput" name="phone" required placeholder="+91 95446 65753" autocomplete="tel" />
+                <span class="field-hint">Our coordinator will reach out on this WhatsApp number.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="countrySelect">Country <span class="req">*</span></label>
+                <select id="countrySelect" name="country" required>
+                  <option value="India">India</option>
+                  <option value="UAE">UAE</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                  <option value="Qatar">Qatar</option>
+                  <option value="Kuwait">Kuwait</option>
+                  <option value="Oman">Oman</option>
+                  <option value="Bahrain">Bahrain</option>
+                  <option value="UK">UK</option>
+                  <option value="USA">USA</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="notesInput">Notes <span class="opt">(optional)</span></label>
+                <textarea id="notesInput" name="notes" rows="2" placeholder="Preferred language or convenient timing..."></textarea>
+              </div>
+
+              <div class="modal-footer-actions two-col">
+                <button type="button" class="btn btn-outline btn-lg" id="backStepBtn">← Back</button>
+                <button type="submit" class="btn btn-primary btn-lg">Submit Admission</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div id="modalSuccessView" hidden>
+          <div class="success-hero-check">
+            <div class="success-icon-ring">✓</div>
+            <h3>Admission Request Received!</h3>
+            <p class="modal-subtitle">JazakAllahu Khair. Save your Student Code below to access your Student Portal once confirmed.</p>
+          </div>
+
+          <div class="ticket-code-card">
+            <span class="ticket-label">Your Student Code</span>
+            <strong id="generatedCode">TUBA-0000</strong>
+            <button type="button" class="copy-code-btn" id="copyCodeBtn">Copy Code</button>
+          </div>
+
+          <div class="summary-box" id="submissionSummary"></div>
+
+          <div class="success-actions">
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="downloadCardBtn">Download Enrollment Card (PNG)</button>
+            <a href="student.html" class="btn btn-outline btn-block">Open Student Portal →</a>
+            <button type="button" class="btn btn-ghost btn-block" id="doneModal">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Quick Action Bar (Adaptive App Feel) -->
+  <nav class="mobile-action-bar" aria-label="Quick actions">
+    <a href="https://wa.me/919544665753" target="_blank" rel="noopener" class="mobile-action">WhatsApp</a>
+    <button type="button" class="mobile-action primary" data-open-modal="trial">Enroll</button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

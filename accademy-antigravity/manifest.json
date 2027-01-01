@@ -1,0 +1,17 @@
+{
+  "name": "TUBA — Global Quranic Institute",
+  "short_name": "TUBA Institute",
+  "description": "1-on-1 live online Qur'an classes for kids worldwide.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#12a5a5",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

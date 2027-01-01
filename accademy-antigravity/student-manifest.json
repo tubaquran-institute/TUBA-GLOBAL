@@ -1,0 +1,18 @@
+{
+  "name": "TUBA Student Portal",
+  "short_name": "TUBA Student",
+  "description": "Access your TUBA Global Quranic Institute student page and enrollment card.",
+  "start_url": "./student.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8f8",
+  "theme_color": "#12a5a5",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

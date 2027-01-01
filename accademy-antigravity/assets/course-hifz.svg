@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#e6f7f7"/>
+  <!-- Islamic Geometric Arch -->
+  <path d="M190 360 L190 155 Q190 65 320 38 Q450 65 450 155 L450 360 Z" fill="#ffffff" stroke="#bfe7e7" stroke-width="4"/>
+  <!-- Closed Hardcover Quran (Hifz) -->
+  <rect x="232" y="108" width="176" height="196" rx="14" fill="#0c7e7e"/>
+  <rect x="246" y="108" width="162" height="196" rx="12" fill="#12a5a5"/>
+  <!-- Gold Cover Frame & Emblem -->
+  <rect x="266" y="128" width="122" height="156" rx="8" fill="none" stroke="#f2d58f" stroke-width="3"/>
+  <g transform="translate(327, 206)">
+    <rect x="-26" y="-26" width="52" height="52" transform="rotate(45)" fill="none" stroke="#f2d58f" stroke-width="3"/>
+    <rect x="-26" y="-26" width="52" height="52" fill="none" stroke="#f2d58f" stroke-width="3"/>
+    <circle r="10" fill="#f2d58f"/>
+  </g>
+  <!-- Crescent Accent -->
+  <circle cx="515" cy="95" r="26" fill="#c99738"/>
+  <circle cx="527" cy="88" r="22" fill="#e6f7f7"/>
+  <!-- Sparkles -->
+  <path d="M126 112 L130 124 L142 128 L130 132 L126 144 L122 132 L110 128 L122 124 Z" fill="#12a5a5" opacity="0.6"/>
+  <path d="M510 250 L513 260 L523 263 L513 266 L510 276 L507 266 L497 263 L507 260 Z" fill="#c99738" opacity="0.8"/>
+</svg>

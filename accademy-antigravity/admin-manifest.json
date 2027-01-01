@@ -1,0 +1,18 @@
+{
+  "name": "TUBA Admin Dashboard",
+  "short_name": "TUBA Admin",
+  "description": "Manage TUBA Global Quranic Institute admissions, Hajar, progress, and Usthadhs.",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1620",
+  "theme_color": "#0d4a4f",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

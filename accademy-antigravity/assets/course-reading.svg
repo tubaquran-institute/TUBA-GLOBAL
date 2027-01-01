@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#eef9f9"/>
+  <circle cx="520" cy="70" r="95" fill="#d8f2f2"/>
+  <circle cx="110" cy="295" r="78" fill="#e1f5f5"/>
+  <!-- Rehal / Stand -->
+  <path d="M190 250 L450 250 L390 295 L250 295 Z" fill="#0f1720" opacity="0.08"/>
+  <path d="M225 275 L415 215" stroke="#0c7e7e" stroke-width="12" stroke-linecap="round"/>
+  <path d="M415 275 L225 215" stroke="#12a5a5" stroke-width="12" stroke-linecap="round"/>
+  <!-- Open Qaida / Quran Book -->
+  <path d="M160 155 Q240 135 320 160 L320 242 Q240 218 160 238 Z" fill="#ffffff" stroke="#12a5a5" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M480 155 Q400 135 320 160 L320 242 Q400 218 480 238 Z" fill="#ffffff" stroke="#12a5a5" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="320" y1="160" x2="320" y2="242" stroke="#0c7e7e" stroke-width="4"/>
+  <!-- Clean page lines -->
+  <g stroke="#bfe7e7" stroke-width="5" stroke-linecap="round">
+    <line x1="188" y1="176" x2="292" y2="176"/>
+    <line x1="188" y1="194" x2="278" y2="194"/>
+    <line x1="188" y1="212" x2="292" y2="212"/>
+    <line x1="348" y1="176" x2="452" y2="176"/>
+    <line x1="348" y1="194" x2="438" y2="194"/>
+    <line x1="348" y1="212" x2="452" y2="212"/>
+  </g>
+  <!-- Pointer & Sparkle -->
+  <circle cx="320" cy="96" r="24" fill="#12a5a5" opacity="0.16"/>
+  <path d="M320 76 L325 91 L340 96 L325 101 L320 116 L315 101 L300 96 L315 91 Z" fill="#c99738"/>
+</svg>
