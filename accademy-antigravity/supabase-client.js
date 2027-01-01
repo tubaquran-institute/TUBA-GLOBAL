@@ -27,7 +27,7 @@ window.TUBA_DB = {
     }
   },
 
-  async pushAdmission(data) {
+ async pushAdmission(data) {
     const payload = {
       student_code: data.studentCode,
       student_name: data.studentName,
@@ -38,6 +38,13 @@ window.TUBA_DB = {
       phone: data.phone,
       notes: data.notes || null,
       status: data.status || "Pending",
+      assigned_tutor: data.assignedTutor || null,
+      assigned_tutor_code: data.assignedTutorCode || null,
+      meet_link: data.meetLink || null,
+      tutor_note: data.tutorNote || null,
+      password_hash: data.passwordHash || null,
+      password_salt: data.passwordSalt || null,
+      password_set_at: data.passwordSetAt || null,
       submitted_at: data.submittedAt || new Date().toISOString()
     };
     return this.upsertRow("admissions", payload, "student_code");
