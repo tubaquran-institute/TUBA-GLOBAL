@@ -1222,7 +1222,7 @@
 
     let pendingAuthStudent = null;
 
-    function updateStudentRecord(studentCode, patch) {
+    async function updateStudentRecord(studentCode, patch) {
       const norm = (studentCode || "").trim().toUpperCase();
       try {
         const list = JSON.parse(localStorage.getItem(ADMISSIONS_KEY) || "[]");
@@ -1230,6 +1230,9 @@
         if (idx >= 0) {
           list[idx] = { ...list[idx], ...patch };
           localStorage.setItem(ADMISSIONS_KEY, JSON.stringify(list));
+          if (window.TUBA_DB && typeof window.TUBA_DB.pushAdmission === "function") {
+            await window.TUBA_DB.pushAdmission(list[idx]);
+          }
           return list[idx];
         }
       } catch {}
@@ -1250,12 +1253,24 @@
     document.getElementById("createPwBackBtn").addEventListener("click", resetStudentLoginForms);
     document.getElementById("enterPwBackBtn").addEventListener("click", resetStudentLoginForms);
 
-    document.getElementById("codeForm").addEventListener("submit", (e) => {
+    document.getElementById("codeForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const input = document.getElementById("studentCodeInput").value;
-      const found = findStudent(input);
       const errEl = document.getElementById("codeError");
       const pendEl = document.getElementById("codePendingMsg");
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+
+      // ആദ്യം Supabase-ൽ നിന്ന് പുതിയ admissions ഡാറ്റ എടുക്കുക
+      if (window.TUBA_DB && typeof window.TUBA_DB.syncAdmissionsToLocal === "function") {
+        const oldText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Checking...";
+        await window.TUBA_DB.syncAdmissionsToLocal();
+        submitBtn.disabled = false;
+        submitBtn.textContent = oldText;
+      }
+
+      const found = findStudent(input);
       if (!found) {
         pendEl.hidden = true;
         errEl.hidden = false;
