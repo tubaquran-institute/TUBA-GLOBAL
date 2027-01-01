@@ -201,5 +201,22 @@ window.TUBA_DB = {
       console.error("deleteTutor exception:", err);
       return { error: err };
     }
-  }
+  },
+  async deleteAdmission(studentCode) {
+    if (!window.sb || !studentCode) return { error: "Missing code" };
+    try {
+      const { error } = await window.sb
+        .from("admissions")
+        .delete()
+        .eq("student_code", studentCode);
+      if (error) {
+        console.error("deleteAdmission error:", error);
+        return { error };
+      }
+      return { ok: true };
+    } catch (err) {
+      console.error("deleteAdmission exception:", err);
+      return { error: err };
+    }
+  },
 };
