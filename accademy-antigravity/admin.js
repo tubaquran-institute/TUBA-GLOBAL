@@ -428,10 +428,16 @@ function renderAdmissions() {
   });
 
   document.querySelectorAll("[data-del-idx]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
+      if (!confirm("Delete this admission entry permanently?")) return;
       const updated = getAdmissions();
-      updated.splice(Number(btn.dataset.delIdx), 1);
+      const idx = Number(btn.dataset.delIdx);
+      const removed = updated[idx];
+      updated.splice(idx, 1);
       localStorage.setItem(ADMISSIONS_KEY, JSON.stringify(updated));
+      if (removed && removed.studentCode && window.TUBA_DB && typeof window.TUBA_DB.deleteAdmission === "function") {
+        await window.TUBA_DB.deleteAdmission(removed.studentCode);
+      }
       renderAdmissions();
       renderOverview();
       showToast("Entry deleted");
