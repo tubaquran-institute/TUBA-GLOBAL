@@ -5,8 +5,8 @@
  * 2. Paste your Project URL & Publishable Key below.
  * ============================================================ */
 (function (global) {
-  const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-  const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+  const SUPABASE_URL = "https://aghlicpechtajpfvesqz.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_V85KszeKI6nKOSv1d5bhXA_TuUeV6Fi";
 
   const isConfigured =
     typeof SUPABASE_URL === "string" &&
