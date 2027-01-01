@@ -1191,12 +1191,17 @@
       const pendEl = document.getElementById("codePendingMsg");
       const submitBtn = e.target.querySelector('button[type="submit"]');
 
-      // ആദ്യം Supabase-ൽ നിന്ന് പുതിയ admissions ഡാറ്റ എടുക്കുക
-      if (window.TUBA_DB && typeof window.TUBA_DB.syncAdmissionsToLocal === "function") {
+     // ആദ്യം Supabase-ൽ നിന്ന് പുതിയ admissions & quizzes ഡാറ്റ എടുക്കുക
+      if (window.TUBA_DB) {
         const oldText = submitBtn.textContent;
         submitBtn.disabled = true;
         submitBtn.textContent = "Checking...";
-        await window.TUBA_DB.syncAdmissionsToLocal();
+        if (typeof window.TUBA_DB.syncAdmissionsToLocal === "function") {
+          await window.TUBA_DB.syncAdmissionsToLocal();
+        }
+        if (typeof window.TUBA_DB.syncQuizzesToLocal === "function") {
+          await window.TUBA_DB.syncQuizzesToLocal();
+        }
         submitBtn.disabled = false;
         submitBtn.textContent = oldText;
       }
