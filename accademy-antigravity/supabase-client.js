@@ -6,36 +6,41 @@ window.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 window.TUBA_DB = {
   isConfigured: Boolean(window.sb && SUPABASE_URL && SUPABASE_KEY),
 
-  async pushAdmission(data) {
+  // Generic upsert helper (app.js വിളിക്കുന്ന ഫംഗ്ഷൻ)
+  async upsertRow(table, row, onConflict) {
     if (!window.sb) return { error: "Supabase not initialized" };
     try {
-      const payload = {
-        student_code: data.studentCode,
-        student_name: data.studentName,
-        age_group: data.ageGroup || null,
-        course: data.course,
-        plan: data.plan || null,
-        country: data.country || null,
-        phone: data.phone,
-        notes: data.notes || null,
-        status: data.status || "Pending",
-        submitted_at: data.submittedAt || new Date().toISOString()
-      };
-
-      const { data: result, error } = await window.sb
-        .from("admissions")
-        .insert([payload])
+      const options = onConflict ? { onConflict } : undefined;
+      const { data, error } = await window.sb
+        .from(table)
+        .upsert([row], options)
         .select();
 
       if (error) {
-        console.error("Supabase admission insert error:", error);
+        console.error(`Supabase upsertRow error (${table}):`, error);
         return { error };
       }
-      return { data: result };
+      return { data };
     } catch (err) {
-      console.error("pushAdmission exception:", err);
+      console.error(`upsertRow exception (${table}):`, err);
       return { error: err };
     }
+  },
+
+  async pushAdmission(data) {
+    const payload = {
+      student_code: data.studentCode,
+      student_name: data.studentName,
+      age_group: data.ageGroup || null,
+      course: data.course,
+      plan: data.plan || null,
+      country: data.country || null,
+      phone: data.phone,
+      notes: data.notes || null,
+      status: data.status || "Pending",
+      submitted_at: data.submittedAt || new Date().toISOString()
+    };
+    return this.upsertRow("admissions", payload, "student_code");
   },
 
   async syncSiteConfigToLocal() {
