@@ -350,6 +350,9 @@
       if (idx >= 0) list[idx] = entry;
       else list.push(entry);
       localStorage.setItem(QUIZ_KEY, JSON.stringify(list));
+      if (window.TUBA_DB && typeof window.TUBA_DB.pushQuiz === "function") {
+  window.TUBA_DB.pushQuiz(entry);
+}
     }
     function getQuizResults() {
       try { return JSON.parse(localStorage.getItem(QUIZ_RESULTS_KEY) || "[]"); } catch { return []; }
