@@ -1,4 +1,4 @@
-const CACHE_NAME = "tuba-institute-v55";
+const CACHE_NAME = "tuba-institute-v56";
 const ASSETS = [
   "./",
   "./index.html",
