@@ -375,12 +375,16 @@ function renderAdmissions() {
   });
 
   document.querySelectorAll("[data-tutor-idx]").forEach((sel) => {
-    sel.addEventListener("change", () => {
+    sel.addEventListener("change", async () => {
       const updated = getAdmissions();
+      const idx = Number(sel.dataset.tutorIdx);
       const chosen = getTutors().find((t) => t.name === sel.value);
-      updated[Number(sel.dataset.tutorIdx)].assignedTutor = sel.value;
-      updated[Number(sel.dataset.tutorIdx)].assignedTutorCode = chosen ? chosen.code : "";
+      updated[idx].assignedTutor = sel.value;
+      updated[idx].assignedTutorCode = chosen ? chosen.code : "";
       localStorage.setItem(ADMISSIONS_KEY, JSON.stringify(updated));
+      if (window.TUBA_DB && typeof window.TUBA_DB.pushAdmission === "function") {
+        await window.TUBA_DB.pushAdmission(updated[idx]);
+      }
       renderAdmissions();
       renderOverview();
       showToast(sel.value ? `Assigned to ${sel.value}` : "Unassigned");
@@ -388,11 +392,14 @@ function renderAdmissions() {
   });
 
   document.querySelectorAll("[data-status-idx]").forEach((sel) => {
-    sel.addEventListener("change", () => {
+    sel.addEventListener("change", async () => {
       const updated = getAdmissions();
       const idx = Number(sel.dataset.statusIdx);
       updated[idx].status = sel.value;
       localStorage.setItem(ADMISSIONS_KEY, JSON.stringify(updated));
+      if (window.TUBA_DB && typeof window.TUBA_DB.pushAdmission === "function") {
+        await window.TUBA_DB.pushAdmission(updated[idx]);
+      }
       renderAdmissions();
       renderOverview();
       if (sel.value === "Enrolled" && !updated[idx].assignedTutor) {
