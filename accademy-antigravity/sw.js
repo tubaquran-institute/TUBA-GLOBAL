@@ -1,4 +1,4 @@
-const CACHE_NAME = "tuba-institute-v56";
+const CACHE_NAME = "tuba-institute-v57"; // മാറ്റം വരുത്തുമ്പോഴെല്ലാം ഈ നമ്പർ കൂട്ടുക
 const ASSETS = [
   "./",
   "./index.html",
@@ -40,9 +40,20 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Network-First: ആദ്യം സെർവറിൽ നിന്ന് പുതിയ ഫയൽ എടുക്കും, ഇന്റർനെറ്റ് ഇല്ലെങ്കിൽ മാത്രം കാഷ് ഉപയോഗിക്കും
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  if (!event.request.url.startsWith(self.location.origin)) return;
+
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
