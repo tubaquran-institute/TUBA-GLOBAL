@@ -69,5 +69,45 @@ window.TUBA_DB = {
       console.error("syncSiteConfigToLocal error:", err);
       return false;
     }
+  },
+  async syncAdmissionsToLocal() {
+    if (!window.sb) return false;
+    try {
+      const { data, error } = await window.sb
+        .from("admissions")
+        .select("*")
+        .order("submitted_at", { ascending: false });
+
+      if (error) {
+        console.error("syncAdmissionsToLocal error:", error);
+        return false;
+      }
+
+      const mapped = (data || []).map((row) => ({
+        studentCode: row.student_code,
+        studentName: row.student_name,
+        ageGroup: row.age_group || "",
+        course: row.course,
+        plan: row.plan || "",
+        country: row.country || "",
+        phone: row.phone,
+        notes: row.notes || "",
+        status: row.status || "Pending",
+        assignedTutor: row.assigned_tutor || "",
+        assignedTutorCode: row.assigned_tutor_code || "",
+        meetLink: row.meet_link || "",
+        tutorNote: row.tutor_note || "",
+        passwordHash: row.password_hash || undefined,
+        passwordSalt: row.password_salt || undefined,
+        passwordSetAt: row.password_set_at || undefined,
+        submittedAt: row.submitted_at
+      }));
+
+      localStorage.setItem("tuba_trial_requests", JSON.stringify(mapped));
+      return true;
+    } catch (err) {
+      console.error("syncAdmissionsToLocal exception:", err);
+      return false;
+    }
   }
 };
