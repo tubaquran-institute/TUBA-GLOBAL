@@ -109,5 +109,89 @@ window.TUBA_DB = {
       console.error("syncAdmissionsToLocal exception:", err);
       return false;
     }
+  },
+  async syncTutorsToLocal() {
+    if (!window.sb) return false;
+    try {
+      const { data, error } = await window.sb
+        .from("tutors")
+        .select("*")
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        console.error("syncTutorsToLocal error:", error);
+        return false;
+      }
+
+      const mapped = (data || []).map((row) => ({
+        code: row.code,
+        name: row.name || "",
+        phone: row.phone || "",
+        specialization: row.specialization || "",
+        languages: row.languages || "",
+        passwordHash: row.password_hash || undefined,
+        passwordSalt: row.password_salt || undefined,
+        passwordSetAt: row.password_set_at || undefined
+      }));
+
+      localStorage.setItem("tuba_external_tutors", JSON.stringify(mapped));
+      return true;
+    } catch (err) {
+      console.error("syncTutorsToLocal exception:", err);
+      return false;
+    }
+  },
+
+  async pushTutors(tutorsList) {
+    if (!window.sb || !Array.isArray(tutorsList)) return { error: "Invalid data" };
+    try {
+      const rows = tutorsList
+        .filter((t) => t.code && t.name)
+        .map((t) => ({
+          code: t.code,
+          name: t.name,
+          phone: t.phone || null,
+          specialization: t.specialization || null,
+          languages: t.languages || null,
+          password_hash: t.passwordHash || null,
+          password_salt: t.passwordSalt || null,
+          password_set_at: t.passwordSetAt || null
+        }));
+
+      if (rows.length === 0) return { data: [] };
+
+      const { data, error } = await window.sb
+        .from("tutors")
+        .upsert(rows, { onConflict: "code" })
+        .select();
+
+      if (error) {
+        console.error("pushTutors error:", error);
+        return { error };
+      }
+      return { data };
+    } catch (err) {
+      console.error("pushTutors exception:", err);
+      return { error: err };
+    }
+  },
+
+  async deleteTutor(code) {
+    if (!window.sb || !code) return { error: "Missing code" };
+    try {
+      const { error } = await window.sb
+        .from("tutors")
+        .delete()
+        .eq("code", code);
+
+      if (error) {
+        console.error("deleteTutor error:", error);
+        return { error };
+      }
+      return { ok: true };
+    } catch (err) {
+      console.error("deleteTutor exception:", err);
+      return { error: err };
+    }
   }
 };
