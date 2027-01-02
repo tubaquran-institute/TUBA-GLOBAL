@@ -350,10 +350,9 @@
       if (idx >= 0) list[idx] = entry;
       else list.push(entry);
       localStorage.setItem(QUIZ_KEY, JSON.stringify(list));
-     if (window.TUBA_DB && typeof window.TUBA_DB.pushQuiz === "function") {
-  window.TUBA_DB.pushQuiz(entry);
-}
-}
+      if (window.TUBA_DB && typeof window.TUBA_DB.pushQuiz === "function") {
+        window.TUBA_DB.pushQuiz(entry);
+      }
     }
     function getQuizResults() {
       try { return JSON.parse(localStorage.getItem(QUIZ_RESULTS_KEY) || "[]"); } catch { return []; }
@@ -528,13 +527,14 @@
       const list = getHifzLogs();
       const idx = list.findIndex((h) => h.studentCode === entry.studentCode && h.date === entry.date);
       const nowIso = new Date().toISOString();
-      if (idx >= 0) {
-        if (isEntryLocked(list[idx])) return false;
-        list[idx] = { ...list[idx], ...entry, createdAt: list[idx].createdAt || list[idx].updatedAt || nowIso, updatedAt: nowIso };
-      } else {
-        list.push({ ...entry, createdAt: nowIso, updatedAt: nowIso });
-      }
+      if (idx >= 0 && isEntryLocked(list[idx])) return false;
+      const savedEntry = idx >= 0
+        ? (list[idx] = { ...list[idx], ...entry, createdAt: list[idx].createdAt || list[idx].updatedAt || nowIso, updatedAt: nowIso })
+        : (list.push({ ...entry, createdAt: nowIso, updatedAt: nowIso }), list[list.length - 1]);
       localStorage.setItem(HIFZ_KEY, JSON.stringify(list));
+      if (window.TUBA_DB && typeof window.TUBA_DB.pushHifzLog === "function") {
+        window.TUBA_DB.pushHifzLog(savedEntry);
+      }
       return true;
     }
     function isMemorizationCourse(courseName) {
@@ -563,13 +563,14 @@
       const list = getAttendance();
       const idx = list.findIndex((a) => a.studentCode === entry.studentCode && a.date === entry.date);
       const nowIso = new Date().toISOString();
-      if (idx >= 0) {
-        if (isEntryLocked(list[idx])) return false;
-        list[idx] = { ...list[idx], ...entry, createdAt: list[idx].createdAt || list[idx].updatedAt || nowIso, updatedAt: nowIso };
-      } else {
-        list.push({ ...entry, createdAt: nowIso, updatedAt: nowIso });
-      }
+      if (idx >= 0 && isEntryLocked(list[idx])) return false;
+      const savedEntry = idx >= 0
+        ? (list[idx] = { ...list[idx], ...entry, createdAt: list[idx].createdAt || list[idx].updatedAt || nowIso, updatedAt: nowIso })
+        : (list.push({ ...entry, createdAt: nowIso, updatedAt: nowIso }), list[list.length - 1]);
       localStorage.setItem(ATTENDANCE_KEY, JSON.stringify(list));
+      if (window.TUBA_DB && typeof window.TUBA_DB.pushAttendance === "function") {
+        window.TUBA_DB.pushAttendance(savedEntry);
+      }
       return true;
     }
 
@@ -1318,26 +1319,32 @@
       resetTutorLoginForms();
     });
 
-    // Check URL ?code=UST-XXXX first, then saved session
-    const params = new URLSearchParams(window.location.search);
-    const urlCode = params.get("code");
-    if (urlCode) {
-      document.getElementById("tutorCodeInput").value = urlCode.toUpperCase();
-      const found = findTutor(urlCode);
-      if (found) openTutorAuthStep(found);
-    } else {
-      const saved = localStorage.getItem(SESSION_KEY);
-      if (saved) {
-        const found = findTutor(saved);
-        if (found && window.TUBA_AUTH.hasPassword(found)) {
-          showTutorSettingsLoggedIn(true);
-          renderDashboard(found);
-        } else if (found) {
-          document.getElementById("tutorCodeInput").value = found.code;
-          openTutorAuthStep(found);
+    // Sync from Supabase on startup, then check URL ?code=UST-XXXX or saved session
+    async function initUsthadhPortal() {
+      if (window.TUBA_DB && typeof window.TUBA_DB.syncAllDataToLocal === "function") {
+        await window.TUBA_DB.syncAllDataToLocal();
+      }
+      const params = new URLSearchParams(window.location.search);
+      const urlCode = params.get("code");
+      if (urlCode) {
+        document.getElementById("tutorCodeInput").value = urlCode.toUpperCase();
+        const found = findTutor(urlCode);
+        if (found) openTutorAuthStep(found);
+      } else {
+        const saved = localStorage.getItem(SESSION_KEY);
+        if (saved) {
+          const found = findTutor(saved);
+          if (found && window.TUBA_AUTH.hasPassword(found)) {
+            showTutorSettingsLoggedIn(true);
+            renderDashboard(found);
+          } else if (found) {
+            document.getElementById("tutorCodeInput").value = found.code;
+            openTutorAuthStep(found);
+          }
         }
       }
     }
+    initUsthadhPortal();
 
     // PWA Install
     if ("serviceWorker" in navigator) {

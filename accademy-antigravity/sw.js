@@ -1,4 +1,4 @@
-const CACHE_NAME = "tuba-institute-v57"; // മാറ്റം വരുത്തുമ്പോഴെല്ലാം ഈ നമ്പർ കൂട്ടുക
+const CACHE_NAME = "tuba-institute-v58"; // മാറ്റം വരുത്തുമ്പോഴെല്ലാം ഈ നമ്പർ കൂട്ടുക
 const ASSETS = [
   "./",
   "./index.html",

@@ -60,6 +60,9 @@
     if (idx >= 0) list[idx] = record;
     else list.push(record);
     localStorage.setItem(REPORTS_KEY, JSON.stringify(list));
+    if (global.TUBA_DB && typeof global.TUBA_DB.pushMonthlyReport === "function") {
+      global.TUBA_DB.pushMonthlyReport(record);
+    }
     return record;
   }
 

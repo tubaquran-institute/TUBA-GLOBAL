@@ -923,6 +923,9 @@
               })();
               list.push(newResult);
               localStorage.setItem("tuba_quiz_results", JSON.stringify(list));
+              if (window.TUBA_DB && typeof window.TUBA_DB.pushQuizResult === "function") {
+                window.TUBA_DB.pushQuizResult(newResult);
+              }
               quizBadge.textContent = `Done: ${score}/${newResult.total}`;
               document.getElementById("quizNewBadge").hidden = true;
               document.getElementById("stuQuizCard").classList.remove("card-priority");
@@ -1191,16 +1194,20 @@
       const pendEl = document.getElementById("codePendingMsg");
       const submitBtn = e.target.querySelector('button[type="submit"]');
 
-     // ആദ്യം Supabase-ൽ നിന്ന് പുതിയ admissions & quizzes ഡാറ്റ എടുക്കുക
+     // ആദ്യം Supabase-ൽ നിന്ന് എല്ലാ പുതിയ ഡാറ്റയും sync ചെയ്യുക
       if (window.TUBA_DB) {
         const oldText = submitBtn.textContent;
         submitBtn.disabled = true;
         submitBtn.textContent = "Checking...";
-        if (typeof window.TUBA_DB.syncAdmissionsToLocal === "function") {
-          await window.TUBA_DB.syncAdmissionsToLocal();
-        }
-        if (typeof window.TUBA_DB.syncQuizzesToLocal === "function") {
-          await window.TUBA_DB.syncQuizzesToLocal();
+        if (typeof window.TUBA_DB.syncAllDataToLocal === "function") {
+          await window.TUBA_DB.syncAllDataToLocal();
+        } else {
+          if (typeof window.TUBA_DB.syncAdmissionsToLocal === "function") {
+            await window.TUBA_DB.syncAdmissionsToLocal();
+          }
+          if (typeof window.TUBA_DB.syncQuizzesToLocal === "function") {
+            await window.TUBA_DB.syncQuizzesToLocal();
+          }
         }
         submitBtn.disabled = false;
         submitBtn.textContent = oldText;
@@ -1321,8 +1328,12 @@
       try { logs = JSON.parse(localStorage.getItem(DUA_LOG_KEY) || "[]"); } catch {}
       const alreadyDone = logs.some((d) => d.studentCode === currentStudent.studentCode && d.date === today);
       if (alreadyDone) return;
-      logs.push({ studentCode: currentStudent.studentCode, date: today, checkedAt: new Date().toISOString() });
+      const duaEntry = { studentCode: currentStudent.studentCode, date: today, checkedAt: new Date().toISOString() };
+      logs.push(duaEntry);
       localStorage.setItem(DUA_LOG_KEY, JSON.stringify(logs));
+      if (window.TUBA_DB && typeof window.TUBA_DB.pushDuaLog === "function") {
+        window.TUBA_DB.pushDuaLog(duaEntry);
+      }
       updateDuaButton(currentStudent.studentCode);
     });
 

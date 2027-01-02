@@ -119,19 +119,29 @@ async function setLoggedIn(state) {
     renderSettings();
 
     if (window.TUBA_DB) {
-      const [admOk, tutOk] = await Promise.all([
-        typeof window.TUBA_DB.syncAdmissionsToLocal === "function"
-          ? window.TUBA_DB.syncAdmissionsToLocal()
-          : false,
-        typeof window.TUBA_DB.syncTutorsToLocal === "function"
-          ? window.TUBA_DB.syncTutorsToLocal()
-          : false
-      ]);
-      if (admOk || tutOk) {
+      let synced = false;
+      if (typeof window.TUBA_DB.syncAllDataToLocal === "function") {
+        synced = await window.TUBA_DB.syncAllDataToLocal();
+      } else {
+        const [admOk, tutOk] = await Promise.all([
+          typeof window.TUBA_DB.syncAdmissionsToLocal === "function"
+            ? window.TUBA_DB.syncAdmissionsToLocal()
+            : false,
+          typeof window.TUBA_DB.syncTutorsToLocal === "function"
+            ? window.TUBA_DB.syncTutorsToLocal()
+            : false
+        ]);
+        synced = admOk || tutOk;
+      }
+      if (synced) {
         renderOverview();
         renderAdmissions();
+        renderAttendance();
         renderHifzProgress();
         renderTutorsEditor();
+        renderCoursesEditor();
+        renderSyllabusEditors();
+        renderSettings();
       }
     }
   }
@@ -1262,6 +1272,9 @@ function renderCoursesEditor() {
       const cfg = getConfig();
       cfg.courses.splice(Number(btn.dataset.removeCourse), 1);
       localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
+      if (window.TUBA_DB && typeof window.TUBA_DB.pushSiteConfig === "function") {
+        window.TUBA_DB.pushSiteConfig(cfg);
+      }
       renderCoursesEditor();
       renderOverview();
       showToast("Course removed");
@@ -1278,6 +1291,9 @@ document.getElementById("addCourseBtn").addEventListener("click", () => {
     description: "Short course description."
   });
   localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
+  if (window.TUBA_DB && typeof window.TUBA_DB.pushSiteConfig === "function") {
+    window.TUBA_DB.pushSiteConfig(cfg);
+  }
   renderCoursesEditor();
   renderOverview();
 });
@@ -1289,6 +1305,9 @@ document.getElementById("saveCoursesBtn").addEventListener("click", () => {
     cfg.courses[idx][el.dataset.field] = el.value.trim();
   });
   localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
+  if (window.TUBA_DB && typeof window.TUBA_DB.pushSiteConfig === "function") {
+    window.TUBA_DB.pushSiteConfig(cfg);
+  }
   renderOverview();
   showToast("Courses saved!");
 });
@@ -1420,12 +1439,18 @@ document.getElementById("settingsForm").addEventListener("submit", (e) => {
   cfg.availability = document.getElementById("availabilityInput").value.trim();
   cfg.heroSubtitle = document.getElementById("heroSubtitleInput").value.trim();
   localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
+  if (window.TUBA_DB && typeof window.TUBA_DB.pushSiteConfig === "function") {
+    window.TUBA_DB.pushSiteConfig(cfg);
+  }
   showToast("Settings saved!");
 });
 
 document.getElementById("resetDefaultsBtn").addEventListener("click", () => {
   if (!confirm("Reset all website settings and courses to defaults?")) return;
   localStorage.removeItem(CONFIG_KEY);
+  if (window.TUBA_DB && typeof window.TUBA_DB.pushSiteConfig === "function") {
+    window.TUBA_DB.pushSiteConfig(DEFAULT_CONFIG);
+  }
   renderSettings();
   renderCoursesEditor();
   renderOverview();

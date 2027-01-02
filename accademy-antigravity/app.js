@@ -331,23 +331,8 @@ trialForm.addEventListener("submit", async (e) => {
   localStorage.setItem("tuba_trial_requests", JSON.stringify(existing));
   lastEnrollment = data;
 
-  if (window.TUBA_DB && window.TUBA_DB.isConfigured) {
-    await window.TUBA_DB.upsertRow(
-      "admissions",
-      {
-        student_code: data.studentCode,
-        student_name: data.studentName || "",
-        age_group: data.ageGroup || "",
-        course: data.course || "",
-        plan: data.plan || "",
-        country: data.country || "",
-        phone: data.phone || "",
-        notes: data.notes || "",
-        status: data.status,
-        submitted_at: data.submittedAt
-      },
-      "student_code"
-    );
+  if (window.TUBA_DB && typeof window.TUBA_DB.pushAdmission === "function") {
+    await window.TUBA_DB.pushAdmission(data);
   }
 
   const codeEl = document.getElementById("generatedCode");
@@ -391,8 +376,8 @@ if (downloadCardBtn) {
   });
 }
 
-// Apply saved Admin config (localStorage) if present
-(function applySavedConfig() {
+// Apply saved Admin config (localStorage + live Supabase pull)
+function applySavedConfig() {
   try {
     const cfg = JSON.parse(localStorage.getItem("tuba_site_config"));
     if (!cfg) return;
@@ -441,7 +426,13 @@ if (downloadCardBtn) {
       });
     }
   } catch {}
-})();
+}
+applySavedConfig();
+if (window.TUBA_DB && typeof window.TUBA_DB.syncSiteConfigToLocal === "function") {
+  window.TUBA_DB.syncSiteConfigToLocal().then((ok) => {
+    if (ok) applySavedConfig();
+  });
+}
 
 // Register service worker for adaptive PWA / offline support
 if ("serviceWorker" in navigator) {

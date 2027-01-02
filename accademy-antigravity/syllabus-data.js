@@ -101,10 +101,20 @@
 
   function saveSyllabusConfig(cfg) {
     localStorage.setItem(SYLLABUS_CONFIG_KEY, JSON.stringify(cfg));
+    if (global.TUBA_DB && typeof global.TUBA_DB.pushSiteConfig === "function") {
+      global.TUBA_DB.pushSiteConfig(null, cfg);
+    }
   }
 
   function resetSyllabusConfig() {
     localStorage.removeItem(SYLLABUS_CONFIG_KEY);
+    if (global.TUBA_DB && typeof global.TUBA_DB.pushSiteConfig === "function") {
+      global.TUBA_DB.pushSiteConfig(null, {
+        readingLessons: clone(DEFAULT_READING_LESSONS),
+        tajweedTopics: clone(DEFAULT_TAJWEED_TOPICS),
+        keySurahs: clone(DEFAULT_KEY_SURAHS)
+      });
+    }
   }
 
   function getCourseType(courseName) {
@@ -140,13 +150,17 @@
     const code = (studentCode || "").trim().toUpperCase();
     if (!code) return;
     const all = getAllMasterProgress();
-    all[code] = {
+    const record = {
       lessonStatus: progressObj.lessonStatus || {},
       juzPages: progressObj.juzPages || {},
       keySurahAyahs: progressObj.keySurahAyahs || {},
       updatedAt: new Date().toISOString()
     };
+    all[code] = record;
     localStorage.setItem(MASTER_PROGRESS_KEY, JSON.stringify(all));
+    if (global.TUBA_DB && typeof global.TUBA_DB.pushMasterProgress === "function") {
+      global.TUBA_DB.pushMasterProgress(code, record);
+    }
   }
 
   function getCompletedPagesCount(progress) {
