@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal — TUBA Global Quranic Institute</title>
+  <meta name="theme-color" content="#12a5a5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="TUBA Student" />
+  <link rel="manifest" href="student-manifest.json" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #12a5a5;
+      --teal-dark: #0c7e7e;
+      --teal-soft: #e6f7f7;
+      --ink: #0f1720;
+      --muted: #52606d;
+      --line: #e2e8ec;
+      --bg: #f4f8f8;
+      --surface: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .container { width: min(820px, 92%); margin: 0 auto; padding: 28px 0; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px; gap: 12px;
+    }
+    .topbar img { height: 38px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: none; border-radius: 10px; padding: 10px 18px;
+      font: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+    .btn-block { width: 100%; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 20px; padding: 28px;
+      box-shadow: 0 12px 32px rgba(15, 23, 32, 0.06);
+      margin-bottom: 18px;
+    }
+    .login-card { max-width: 440px; margin: 48px auto; text-align: center; }
+    .login-card h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    input {
+      width: 100%; font: inherit; font-weight: 700; font-size: 1.15rem;
+      letter-spacing: 0.08em; text-transform: uppercase; text-align: center;
+      padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line);
+      margin: 18px 0 12px;
+    }
+    input:focus { outline: none; border-color: var(--teal); }
+    .error { color: #d64545; font-size: 0.85rem; margin-bottom: 12px; }
+    .hero-banner {
+      background: var(--ink); color: #fff; border-radius: 20px;
+      padding: 26px; display: flex; justify-content: space-between;
+      align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .code-pill {
+      background: rgba(18, 165, 165, 0.25); color: #7ee8e8;
+      padding: 6px 14px; border-radius: 999px; font-weight: 800;
+      letter-spacing: 0.08em; font-size: 0.95rem;
+    }
+    .details-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+      margin: 16px 0 20px;
+    }
+    .detail-item {
+      background: var(--bg); border: 1px solid var(--line);
+      border-radius: 12px; padding: 14px;
+    }
+    .detail-item span { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .detail-item strong { font-size: 1rem; }
+    .status-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: var(--teal-soft); color: var(--teal-dark); font-weight: 700; font-size: 0.82rem;
+    }
+    .arabic { font-family: "Amiri", serif; font-size: 2rem; text-align: center; margin: 12px 0 4px; }
+    .cal-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+    .cal-month { font-size:0.95rem; font-weight:800; color:var(--ink); }
+    .cal-nav { display:flex; gap:6px; }
+    .cal-nav button {
+      border:1px solid var(--line); background:var(--bg); color:var(--ink);
+      border-radius:8px; padding:4px 10px; font:inherit; font-size:0.78rem; font-weight:700; cursor:pointer;
+    }
+    .cal-grid { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:5px; }
+    .cal-dow { text-align:center; font-size:0.72rem; font-weight:700; color:var(--muted); padding-bottom:2px; }
+    .cal-day {
+      aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      border-radius:8px; font-size:0.78rem; font-weight:700; background:var(--bg); color:var(--muted);
+      border:1px solid transparent;
+    }
+    .cal-day.empty { background:transparent; }
+    .cal-day.present { background:var(--teal-soft); color:var(--teal-dark); border-color:#9be0e0; }
+    .cal-day.absent { background:#fdecec; color:#d64545; border-color:#f3b8b8; }
+    .cal-day.leave { background:#fdf6e4; color:#9b701d; border-color:#e8cfa0; }
+    .cal-day.today { box-shadow: inset 0 0 0 2px var(--ink); }
+    .cal-day.joined {
+      background: #efeaff; color: #5b3fd6; border-color: #c5b6ff;
+      box-shadow: inset 0 0 0 2px #6d4aff;
+    }
+    .cal-legend { display:flex; gap:12px; flex-wrap:wrap; margin-top:10px; font-size:0.76rem; color:var(--muted); font-weight:600; }
+    .cal-legend span { display:inline-flex; align-items:center; gap:5px; }
+    .cal-dot { width:10px; height:10px; border-radius:3px; display:inline-block; }
+    .streak-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 800;
+      margin-top: 8px;
+    }
+    .dua-check-btn {
+      margin-top: 14px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .dua-check-btn.done {
+      background: #e6f7f7 !important;
+      color: #0c7e7e !important;
+      border: 1.5px solid #9be0e0 !important;
+    }
+    .daily-msg-card { position: relative; overflow: hidden; }
+    .daily-msg-label {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .daily-msg-text { font-size: 0.96rem; font-weight: 600; color: var(--ink); line-height: 1.55; }
+    .daily-msg-ref { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .course-progress-wrap {
+      margin-bottom: 14px; padding: 12px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--line);
+    }
+    .course-progress-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--ink);
+      gap: 8px; flex-wrap: wrap;
+    }
+    .course-progress-track { height: 10px; border-radius: 999px; background: #dce8e8; overflow: hidden; }
+    .course-progress-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #12a5a5, #24c6c6);
+      transition: width 0.35s ease;
+    }
+    body.theme-kids {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(201, 151, 56, 0.14), transparent 28%),
+        radial-gradient(circle at 90% 18%, rgba(18, 165, 165, 0.16), transparent 32%),
+        linear-gradient(165deg, #e7fbf9 0%, #f6fbf4 55%, #fff9e9 100%);
+    }
+    body.theme-kids .card {
+      border-radius: 24px; border-color: #cbece8;
+      box-shadow: 0 12px 28px rgba(18, 165, 165, 0.09);
+    }
+    body.theme-kids .hero-banner {
+      background: linear-gradient(135deg, #0d8d8d 0%, #12a5a5 60%, #1bb8aa 100%);
+      border-radius: 24px; position: relative; overflow: hidden;
+      box-shadow: 0 14px 32px rgba(18, 165, 165, 0.28);
+    }
+    body.theme-kids .hero-banner::after {
+      content: "✦  ☾  ✦"; position: absolute; right: 18px; top: 8px;
+      font-size: 1.15rem; color: rgba(255, 240, 180, 0.55);
+      letter-spacing: 6px; pointer-events: none;
+    }
+    body.theme-kids .hero-banner > div,
+    body.theme-kids .hero-banner > .code-wrap { position: relative; z-index: 1; }
+    body.theme-kids .code-pill { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+    body.theme-kids .streak-pill { background: rgba(255, 232, 163, 0.95); color: #6e4700; }
+    body.theme-kids .btn { border-radius: 14px; padding: 12px 18px; font-size: 0.94rem; }
+    body.theme-kids .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 10px; }
+    body.theme-kids .daily-msg-card {
+      background: linear-gradient(135deg, #fffdf4 0%, #eefcfb 100%);
+      border-color: #f0dfa8;
+    }
+    body.theme-kids .daily-msg-label { background: #fff0c2; color: #8a5c00; }
+    body.theme-kids .course-progress-track { height: 13px; background: #e3f3f1; }
+    body.theme-kids .course-progress-fill {
+      background: linear-gradient(90deg, #12a5a5 0%, #24c6c6 65%, #e3b24c 100%);
+    }
+    body.theme-kids .arabic { font-size: 2.2rem; color: #0b6e6e; }
+    .confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
+    .confetti-piece {
+      position: absolute; top: -16px; width: 10px; height: 14px; border-radius: 3px;
+      opacity: 0.92; animation: confettiFall 2.1s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(102vh) rotate(520deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .confetti-layer { display: none !important; }
+      .course-progress-fill, .dua-check-btn { transition: none !important; }
+    }
+    .card-priority {
+      border: 2px solid var(--teal) !important;
+      box-shadow: 0 14px 32px rgba(18, 165, 165, 0.16) !important;
+    }
+    .new-pill {
+      display: inline-block; font-size: 0.7rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 2px 9px; border-radius: 999px;
+      background: #fff0c2; color: #8a5c00; margin-left: 6px; vertical-align: middle;
+    }
+    .syllabus-list { display: grid; gap: 8px; }
+    .syllabus-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 13px; border-radius: 14px; border: 1.5px solid var(--line);
+      background: var(--bg); font-size: 0.88rem;
+    }
+    .syllabus-item.completed { background: var(--teal-soft); border-color: #9be0e0; }
+    .syllabus-item.in_progress { background: #fdf6e4; border-color: #ecd8ad; }
+    .syllabus-pill {
+      font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+      background: #eef2f5; color: var(--muted);
+    }
+    .syllabus-item.completed .syllabus-pill { background: var(--teal); color: #fff; }
+    .syllabus-item.in_progress .syllabus-pill { background: #c99738; color: #fff; }
+    .juz-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+    .juz-tile {
+      border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 4px;
+      background: var(--bg); color: var(--muted); font: inherit; font-weight: 800;
+      font-size: 0.8rem; cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px;
+    }
+    .juz-tile small { font-size: 0.64rem; font-weight: 700; opacity: 0.85; }
+    .juz-tile.completed { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
+    .juz-tile.in_progress { background: #fdf6e4; border-color: #d4a84d; color: #8a5c00; }
+    .juz-tile.selected { box-shadow: 0 0 0 2.5px var(--ink); }
+    .juz-pages-panel {
+      margin-top: 12px; padding: 12px; border-radius: 14px;
+      background: var(--bg); border: 1.5px solid var(--line);
+    }
+    .pages-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
+    .page-tile {
+      aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+      border-radius: 8px; font-size: 0.72rem; font-weight: 700;
+      background: #fff; color: var(--muted); border: 1px solid var(--line);
+    }
+    .page-tile.done { background: var(--teal); color: #fff; border-color: var(--teal-dark); }
+    .surah-task-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .surah-task-card {
+      padding: 11px 12px; border-radius: 14px; border: 1.5px solid var(--line);
+      background: var(--bg); display: grid; gap: 6px;
+    }
+    .surah-task-card.done { background: var(--teal-soft); border-color: #9be0e0; }
+    .surah-task-card.partial { background: #fdfaf0; border-color: #e8d5a2; }
+    .surah-task-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .surah-ar { font-family: "Amiri", serif; font-size: 1.2rem; color: var(--teal-dark); }
+    .surah-mini-bar { height: 7px; border-radius: 999px; background: #dce8e8; overflow: hidden; }
+    .surah-mini-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #12a5a5, #e3b24c); }
+    .logs-toggle-btn { margin-top: 12px; font-size: 0.84rem; }
+    @media (max-width: 600px) {
+      .juz-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .pages-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .surah-task-grid { grid-template-columns: 1fr; }
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 600px) {
+      .container { width: 94%; padding: 16px 0 28px; }
+      .topbar { flex-wrap: wrap; }
+      .topbar img { height: 32px; }
+      .hero-banner { padding: 18px; }
+      .details-grid { grid-template-columns: 1fr; }
+      .attend-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .hifz-row-grid { grid-template-columns: 1fr !important; }
+      .card { padding: 16px; border-radius: 16px; }
+      .arabic { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a href="index.html"><img src="assets/logo.png" alt="TUBA Logo" /></a>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn btn-primary btn-sm" id="topInstallBtn">Install App</button>
+        <button type="button" class="btn btn-outline" id="topSettingsBtn" hidden>Settings</button>
+      </div>
+    </header>
+
+    <!-- Login View -->
+    <section class="card login-card" id="loginView">
+      <h1>Student Portal</h1>
+      <p class="muted" id="loginSubtitle">Enter your special Student Code (from your enrollment card) to access your page.</p>
+
+      <!-- Step 1: Student Code -->
+      <form id="codeForm">
+        <input type="text" id="studentCodeInput" placeholder="TUBA-XXXX" required autocomplete="off" />
+        <p class="error" id="codeError" hidden>Code not found. Please check your enrollment card and try again.</p>
+        <div id="codePendingMsg" hidden style="background:#fdf6e4;border:1.5px solid #ecd8ad;color:#8a5c00;border-radius:12px;padding:12px 14px;font-size:0.86rem;font-weight:600;margin-bottom:12px;text-align:center;"></div>
+        <button type="submit" class="btn btn-primary btn-block">Continue →</button>
+      </form>
+
+      <!-- Step 2a: First-Time Create Password -->
+      <form id="createPwForm" hidden style="margin-top:12px;text-align:left;display:grid;gap:10px;">
+        <div style="background:var(--teal-soft);color:var(--teal-dark);border-radius:10px;padding:9px 12px;font-size:0.82rem;font-weight:700;text-align:center;">
+          Welcome <span id="createPwStuName"></span>! Create your own password.
+        </div>
+        <label style="font-size:0.8rem;font-weight:700;">New Password
+          <input type="password" id="newStuPw" required minlength="4" placeholder="At least 4 characters" autocomplete="new-password" style="margin:6px 0 0;text-transform:none;letter-spacing:normal;text-align:left;font-size:1rem;font-weight:600;" />
+        </label>
+        <label style="font-size:0.8rem;font-weight:700;">Confirm Password
+          <input type="password" id="confirmStuPw" required minlength="4" placeholder="Re-enter password" autocomplete="new-password" style="margin:6px 0 0;text-transform:none;letter-spacing:normal;text-align:left;font-size:1rem;font-weight:600;" />
+        </label>
+        <p class="error" id="createPwError" hidden style="margin:0;"></p>
+        <button type="submit" class="btn btn-primary btn-block">Create Password &amp; Login</button>
+        <button type="button" class="btn btn-outline btn-block" id="createPwBackBtn">← Change Code</button>
+      </form>
+
+      <!-- Step 2b: Returning Enter Password -->
+      <form id="enterPwForm" hidden style="margin-top:12px;text-align:left;display:grid;gap:10px;">
+        <div style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:0.82rem;font-weight:700;text-align:center;">
+          Logging in as <span id="enterPwStuName"></span> (<span id="enterPwStuCode"></span>)
+        </div>
+        <label style="font-size:0.8rem;font-weight:700;">Password
+          <input type="password" id="enterStuPw" required placeholder="Enter your password" autocomplete="current-password" style="margin:6px 0 0;text-transform:none;letter-spacing:normal;text-align:left;font-size:1rem;font-weight:600;" />
+        </label>
+        <p class="error" id="enterPwError" hidden style="margin:0;">Incorrect password. Please try again.</p>
+        <button type="submit" class="btn btn-primary btn-block">Login to My Page</button>
+        <button type="button" class="btn btn-outline btn-block" id="enterPwBackBtn">← Change Code</button>
+        <p class="muted" style="font-size:0.76rem;text-align:center;">Forgot password? Ask Admin to reset it.</p>
+      </form>
+
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line);">
+        <button type="button" class="btn btn-outline btn-block" id="installAppBtn">Download as Phone App</button>
+        <p class="muted" id="installHint" style="font-size:0.78rem;margin-top:8px;" hidden>
+          On iPhone: tap <strong>Share</strong> → <strong>Add to Home Screen</strong>. On Android: tap browser menu → <strong>Install App</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Student Dashboard View -->
+    <section id="portalView" hidden>
+      <div class="hero-banner">
+        <div>
+          <span id="heroWelcomeLabel" style="font-size:0.8rem;color:rgba(255,255,255,0.82);font-weight:700;letter-spacing:0.06em;">WELCOME BACK</span>
+          <h1 id="stuName" style="font-size:1.7rem;">Student</h1>
+          <div class="streak-pill" id="stuStreakPill" hidden>0-Class Streak</div>
+        </div>
+        <div class="code-wrap" style="display:flex;gap:8px;align-items:center;">
+          <span class="code-pill" id="stuCode">TUBA-0000</span>
+          <button type="button" class="btn btn-outline btn-sm" id="stuTopLogoutBtn" style="padding:6px 12px;font-size:0.82rem;">Logout</button>
+        </div>
+      </div>
+
+      <div id="portalCardsContainer">
+      <div class="card" id="duaCard">
+        <h2 id="duaCardTitle">Daily Dua Before Class</h2>
+        <p class="arabic" dir="rtl" lang="ar">رَبِّ زِدْنِي عِلْمًا</p>
+        <p class="muted" style="text-align:center;"><strong>Rabbi zidni 'ilma</strong> — “My Lord, increase me in knowledge.” (Surah Taha · 20:114)</p>
+        <button type="button" class="btn btn-primary btn-block dua-check-btn" id="duaCheckBtn">I Recited Today's Dua ✓</button>
+      </div>
+
+      <div class="card daily-msg-card" id="dailyMsgCard">
+        <span class="daily-msg-label" id="dailyMsgLabel">Daily Good Deed</span>
+        <p class="daily-msg-text" id="dailyMsgText">-</p>
+        <p class="daily-msg-ref" id="dailyMsgRef" hidden></p>
+      </div>
+
+      <div class="card" id="liveClassCard">
+        <h2 style="margin-bottom:8px;">Live Class (Google Meet) <span class="new-pill" id="meetNewBadge" hidden>Updated</span></h2>
+        <div id="meetReadyWrap" hidden>
+          <p class="muted" style="margin-bottom:14px;">Click below to join your live 1-on-1 Qur'an class on Google Meet.</p>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-block" id="joinMeetBtn">Join Live Class (Google Meet)</a>
+        </div>
+        <p class="muted" id="meetEmptyMsg">Class link will be added by your Usthadh.</p>
+      </div>
+
+      <div class="card" id="stuQuizCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" id="toggleQuizBtn">Show Daily Quiz / Task ▾</button>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="new-pill" id="quizNewBadge" hidden>New Quiz</span>
+            <span class="status-badge" id="stuQuizBadge">No Task</span>
+          </div>
+        </div>
+        <div id="stuQuizWrap" hidden style="margin-top:14px;display:grid;gap:12px;"></div>
+      </div>
+
+      <div class="card" id="stuHifzCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" id="toggleProgressBtn">Show My Learning Progress ▾</button>
+          <span class="status-badge" id="stuHifzCount">0%</span>
+        </div>
+        <div id="stuProgressBody" hidden style="margin-top:14px;">
+          <div class="course-progress-wrap" id="courseProgressWrap">
+            <div class="course-progress-head">
+              <span id="courseProgressLabel">Progress</span>
+              <span id="courseProgressPct">0%</span>
+            </div>
+            <div class="course-progress-track">
+              <div class="course-progress-fill" id="courseProgressFill" style="width:0%;"></div>
+            </div>
+          </div>
+          <div id="stuSyllabusTracker"></div>
+          <button type="button" class="btn btn-outline btn-block logs-toggle-btn" id="toggleLogsBtn">Show Daily Lesson History ▾</button>
+          <div id="stuLogsWrap" hidden style="margin-top:12px;">
+            <div id="stuHifzList" style="display:grid;gap:10px;"></div>
+            <p class="muted" id="stuHifzEmpty" hidden style="text-align:center;padding:10px 0;">No progress logs added by your Usthadh yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="stuReportCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" id="toggleReportBtn">Show Monthly Progress Report ▾</button>
+          <span class="status-badge" id="stuReportBadge">Monthly</span>
+        </div>
+        <div id="stuReportWrap" hidden style="margin-top:14px;display:grid;gap:12px;"></div>
+      </div>
+
+      <div class="card" id="stuAttendCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" id="toggleAttendBtn">Show My Attendance (Hajar) ▾</button>
+          <span class="status-badge" id="stuAttendPct">0%</span>
+        </div>
+        <div id="stuAttendWrap" hidden style="margin-top:14px;">
+          <div class="details-grid attend-stats-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0;">
+            <div class="detail-item"><span>TOTAL</span><strong id="stuAttendTotal">0</strong></div>
+            <div class="detail-item"><span>PRESENT</span><strong id="stuAttendPresent" style="color:#0c7e7e;">0</strong></div>
+            <div class="detail-item"><span>ABSENT</span><strong id="stuAttendAbsent" style="color:#d64545;">0</strong></div>
+            <div class="detail-item"><span>LEAVE</span><strong id="stuAttendLeave" style="color:#9b701d;">0</strong></div>
+          </div>
+          <div id="stuAttendCalendar"></div>
+          <p class="muted" id="stuAttendEmpty" hidden style="text-align:center;padding:8px 0 0;font-size:0.82rem;">No attendance marked yet.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" hidden style="position:fixed;inset:0;z-index:100;background:rgba(15,23,32,0.55);display:flex;align-items:center;justify-content:center;padding:16px;">
+    <div class="card" style="width:min(480px,100%);max-height:90vh;overflow-y:auto;margin:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <h2 style="font-size:1.25rem;">Settings</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="closeSettingsBtn">Close</button>
+      </div>
+      <div id="settingsEnrollSection" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <strong style="font-size:0.95rem;">Enrollment Details</strong>
+          <span class="status-badge" id="stuStatus">Pending</span>
+        </div>
+        <div class="details-grid" style="margin:0 0 16px;">
+          <div class="detail-item"><span>COURSE</span><strong id="stuCourse">-</strong></div>
+          <div class="detail-item"><span>WEEKLY PLAN</span><strong id="stuPlan">-</strong></div>
+          <div class="detail-item"><span>AGE GROUP</span><strong id="stuAge">-</strong></div>
+          <div class="detail-item"><span>COUNTRY</span><strong id="stuTimezone">-</strong></div>
+          <div class="detail-item" id="stuTutorBox" hidden><span>ASSIGNED USTHADH</span><strong id="stuTutor">-</strong></div>
+        </div>
+        <div style="border-top:1px solid var(--line);padding-top:14px;margin-bottom:14px;">
+          <strong style="font-size:0.9rem;display:block;margin-bottom:8px;">Change Password</strong>
+          <form id="changeStuPwForm" style="display:grid;gap:8px;">
+            <input type="password" id="curStuPwChange" required placeholder="Current password" autocomplete="current-password" style="margin:0;text-transform:none;letter-spacing:normal;text-align:left;font-size:0.9rem;font-weight:600;padding:9px 11px;" />
+            <input type="password" id="newStuPwChange" required minlength="4" placeholder="New password (min 4 chars)" autocomplete="new-password" style="margin:0;text-transform:none;letter-spacing:normal;text-align:left;font-size:0.9rem;font-weight:600;padding:9px 11px;" />
+            <input type="password" id="confirmStuPwChange" required minlength="4" placeholder="Confirm new password" autocomplete="new-password" style="margin:0;text-transform:none;letter-spacing:normal;text-align:left;font-size:0.9rem;font-weight:600;padding:9px 11px;" />
+            <p class="error" id="changeStuPwMsg" hidden style="margin:0;font-size:0.8rem;"></p>
+            <button type="submit" class="btn btn-outline btn-block">Update Password</button>
+          </form>
+        </div>
+        <div style="display:grid;gap:8px;">
+          <button type="button" class="btn btn-primary btn-block" id="stuDownloadBtn">Download Enrollment Card</button>
+          <button type="button" class="btn btn-outline btn-block" id="stuLogoutBtn">Sign Out</button>
+        </div>
+      </div>
+      <p class="muted" id="settingsGuestMsg" style="text-align:center;padding:12px 0;">Sign in with your Student Code to view your enrollment details.</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js?v=2"></script>
+  <script src="auth-utils.js?v=2"></script>
+  <script src="syllabus-data.js?v=2"></script>
+  <script src="report-utils.js?v=2"></script>
+  <script>
+    const ADMISSIONS_KEY = "tuba_trial_requests";
+    const SESSION_KEY = "tuba_active_student_code";
+    const DUA_LOG_KEY = "tuba_dua_logs";
+    let currentStudent = null;
+
+    const KIDS_GOOD_DEEDS = [
+      "Smile at your parents today and say Assalamu Alaikum!",
+      "Help keep your room neat and tidy without being asked.",
+      "Say Bismillah before eating and Alhamdulillah after.",
+      "Share something kind with your brother, sister, or friend.",
+      "Listen gently and respectfully to your parents and Usthadh.",
+      "Drink water sitting down and say Bismillah.",
+      "Make a short dua for your parents after Salah today."
+    ];
+
+    function getLocalTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function applyStudentTheme() {
+      document.body.classList.add("theme-kids");
+      const welcomeLabel = document.getElementById("heroWelcomeLabel");
+      if (welcomeLabel) welcomeLabel.textContent = "ASSALAMU ALAIKUM";
+      const dayIdx = new Date().getDate();
+      const msgLabel = document.getElementById("dailyMsgLabel");
+      const msgText = document.getElementById("dailyMsgText");
+      const msgRef = document.getElementById("dailyMsgRef");
+      msgLabel.textContent = "Daily Good Deed";
+      msgText.textContent = KIDS_GOOD_DEEDS[dayIdx % KIDS_GOOD_DEEDS.length];
+      msgRef.hidden = true;
+    }
+
+    function updateDuaButton(studentCode) {
+      const btn = document.getElementById("duaCheckBtn");
+      if (!btn || !studentCode) return;
+      const today = getLocalTodayISO();
+      let logs = [];
+      try { logs = JSON.parse(localStorage.getItem(DUA_LOG_KEY) || "[]"); } catch {}
+      const done = logs.some((d) => d.studentCode === studentCode && d.date === today);
+      btn.classList.toggle("done", done);
+      btn.disabled = done;
+      btn.style.cursor = done ? "default" : "pointer";
+      btn.textContent = done ? "Done for Today! MashaAllah ✓" : "I Recited Today's Dua ✓";
+    }
+
+    function computeStreak(records) {
+      let streak = 0;
+      for (let i = 0; i < records.length; i++) {
+        if (records[i].status === "Present") streak += 1;
+        else break;
+      }
+      return streak;
+    }
+
+    function launchConfetti() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const colors = ["#12a5a5", "#24c6c6", "#c99738", "#f2d58f", "#6d4aff", "#ffffff"];
+      const layer = document.createElement("div");
+      layer.className = "confetti-layer";
+      for (let i = 0; i < 34; i++) {
+        const p = document.createElement("span");
+        p.className = "confetti-piece";
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.background = colors[i % colors.length];
+        p.style.animationDelay = `${Math.random() * 0.45}s`;
+        p.style.animationDuration = `${1.6 + Math.random() * 0.9}s`;
+        layer.appendChild(p);
+      }
+      document.body.appendChild(layer);
+      setTimeout(() => layer.remove(), 2900);
+    }
+
+    function findStudent(code) {
+      const normalized = (code || "").trim().toUpperCase();
+      try {
+        const list = JSON.parse(localStorage.getItem(ADMISSIONS_KEY) || "[]");
+        return list.find((s) => (s.studentCode || "").toUpperCase() === normalized) || null;
+      } catch {
+        return null;
+      }
+    }
+
+    function showStudent(student) {
+      currentStudent = student;
+      localStorage.setItem(SESSION_KEY, student.studentCode);
+      applyStudentTheme();
+      updateDuaButton(student.studentCode);
+      document.getElementById("loginView").hidden = true;
+      document.getElementById("portalView").hidden = false;
+      document.getElementById("settingsEnrollSection").hidden = false;
+      document.getElementById("settingsGuestMsg").hidden = true;
+      document.getElementById("topSettingsBtn").hidden = false;
+      document.getElementById("stuName").textContent = student.studentName || "Student";
+      document.getElementById("stuCode").textContent = student.studentCode;
+      document.getElementById("stuStatus").textContent = student.status || "Pending";
+      document.getElementById("stuCourse").textContent = student.course || "-";
+      document.getElementById("stuPlan").textContent = student.plan || "-";
+      document.getElementById("stuAge").textContent = student.ageGroup || "-";
+      document.getElementById("stuTimezone").textContent = student.country || student.timezone || "-";
+      const tutorBox = document.getElementById("stuTutorBox");
+      if (student.assignedTutor) {
+        tutorBox.hidden = false;
+        document.getElementById("stuTutor").textContent = student.assignedTutor;
+      } else {
+        tutorBox.hidden = true;
+      }
+
+      const meetReady = document.getElementById("meetReadyWrap");
+      const meetEmpty = document.getElementById("meetEmptyMsg");
+      const joinMeetBtn = document.getElementById("joinMeetBtn");
+      let safeMeetLink = (student.meetLink || "").trim();
+      if (safeMeetLink && !/^https?:\/\//i.test(safeMeetLink)) safeMeetLink = `https://${safeMeetLink}`;
+      if (safeMeetLink) {
+        meetReady.hidden = false;
+        meetEmpty.hidden = true;
+        joinMeetBtn.href = safeMeetLink;
+      } else {
+        meetReady.hidden = true;
+        meetEmpty.hidden = false;
+      }
+
+      let allAttend = [];
+      try { allAttend = JSON.parse(localStorage.getItem("tuba_attendance") || "[]"); } catch {}
+      const mine = allAttend
+        .filter((a) => (a.studentCode || "").toUpperCase() === (student.studentCode || "").toUpperCase())
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      const present = mine.filter((a) => a.status === "Present").length;
+      const absent = mine.filter((a) => a.status === "Absent").length;
+      const leave = mine.filter((a) => a.status === "Leave").length;
+      const pct = mine.length ? Math.round((present / mine.length) * 100) : 0;
+
+      document.getElementById("stuAttendTotal").textContent = mine.length;
+      document.getElementById("stuAttendPresent").textContent = present;
+      document.getElementById("stuAttendAbsent").textContent = absent;
+      document.getElementById("stuAttendLeave").textContent = leave;
+      document.getElementById("stuAttendPct").textContent = `${pct}%`;
+
+      const streak = computeStreak(mine);
+      const streakPill = document.getElementById("stuStreakPill");
+      if (streak > 0) {
+        streakPill.hidden = false;
+        streakPill.textContent = `🔥 ${streak} ${streak === 1 ? "Class" : "Classes"} in a Row!`;
+      } else {
+        streakPill.hidden = true;
+      }
+
+      const emptyEl = document.getElementById("stuAttendEmpty");
+      emptyEl.hidden = mine.length > 0;
+      let joinedDateStr = "";
+      if (student.submittedAt) {
+        const jd = new Date(student.submittedAt);
+        if (!isNaN(jd.getTime())) {
+          joinedDateStr = `${jd.getFullYear()}-${String(jd.getMonth() + 1).padStart(2, "0")}-${String(jd.getDate()).padStart(2, "0")}`;
+        }
+      }
+      const calWrap = document.getElementById("stuAttendCalendar");
+      const nowRef = mine[0]?.date ? new Date(`${mine[0].date}T00:00:00`) : new Date();
+      let calYear = nowRef.getFullYear();
+      let calMonth = nowRef.getMonth();
+
+      function renderStudentCalendar() {
+        const months = [
+          "January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"
+        ];
+        const dows = ["S", "M", "T", "W", "T", "F", "S"];
+        const byDate = {};
+        mine.forEach((a) => { if (a.date) byDate[a.date] = a.status; });
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const t = new Date();
+        const todayStr = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+
+        let cells = dows.map((d) => `<div class="cal-dow">${d}</div>`).join("");
+        for (let i = 0; i < firstDay; i++) cells += `<div class="cal-day empty"></div>`;
+        for (let day = 1; day <= daysInMonth; day++) {
+          const ds = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const st = byDate[ds];
+          const isJoined = ds === joinedDateStr;
+          const cls = st === "Present" ? "present" : st === "Absent" ? "absent" : st === "Leave" ? "leave" : "";
+          const tdCls = ds === todayStr ? "today" : "";
+          const jCls = isJoined ? "joined" : "";
+          const lbl = isJoined ? "★" : st === "Present" ? "P" : st === "Absent" ? "A" : st === "Leave" ? "L" : "";
+          const tip = [isJoined ? "Joined Date" : "", st ? st : ""].filter(Boolean).join(" · ");
+          cells += `<div class="cal-day ${cls} ${tdCls} ${jCls}" title="${tip ? `${ds}: ${tip}` : ds}"><span>${day}</span>${lbl ? `<small style="font-size:0.62rem;line-height:1;">${lbl}</small>` : ""}</div>`;
+        }
+
+        calWrap.innerHTML = `
+          <div class="cal-head">
+            <span class="cal-month">${months[calMonth]} ${calYear}</span>
+            <div class="cal-nav">
+              <button type="button" data-stu-cal="-1">‹ Prev</button>
+              <button type="button" data-stu-cal="1">Next ›</button>
+            </div>
+          </div>
+          <div class="cal-grid">${cells}</div>
+          <div class="cal-legend">
+            <span><i class="cal-dot" style="background:#12a5a5;"></i> Present (P)</span>
+            <span><i class="cal-dot" style="background:#d64545;"></i> Absent (A)</span>
+            <span><i class="cal-dot" style="background:#c99738;"></i> Leave (L)</span>
+            ${joinedDateStr ? `<span><i class="cal-dot" style="background:#6d4aff;"></i> Joined (${joinedDateStr})</span>` : ""}
+          </div>
+        `;
+        calWrap.querySelectorAll("[data-stu-cal]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            calMonth += Number(btn.dataset.stuCal);
+            if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+            if (calMonth > 11) { calMonth = 0; calYear += 1; }
+            renderStudentCalendar();
+          });
+        });
+      }
+      renderStudentCalendar();
+
+      const hifzCard = document.getElementById("stuHifzCard");
+      const isMem = /memorization|hifz|key surah/i.test(student.course || "");
+      hifzCard.hidden = false;
+
+      const SYL = window.TUBA_SYLLABUS;
+      const sylCfg = SYL.getSyllabusConfig();
+      const masterProg = SYL.getStudentProgress(student.studentCode);
+      const stats = SYL.computeStudentProgressStats(student.course, student.studentCode);
+
+      document.getElementById("stuHifzCount").textContent = `${stats.pct}% Done`;
+      document.getElementById("courseProgressLabel").textContent = stats.label;
+      document.getElementById("courseProgressPct").textContent = `${stats.pct}%`;
+      document.getElementById("courseProgressFill").style.width = `${stats.pct}%`;
+
+      const trackerEl = document.getElementById("stuSyllabusTracker");
+      trackerEl.innerHTML = "";
+
+      if (stats.type === "complete_hifz") {
+        let selectedJuz = 1;
+        for (let j = 1; j <= 30; j++) {
+          const r = SYL.getJuzPageRange(j);
+          const arr = masterProg.juzPages[String(j)] || [];
+          if (arr.length > 0 && arr.length < r.count) { selectedJuz = j; break; }
+        }
+        function renderStudentJuzChart() {
+          const tiles = [];
+          for (let j = 1; j <= 30; j++) {
+            const r = SYL.getJuzPageRange(j);
+            const arr = Array.isArray(masterProg.juzPages[String(j)]) ? masterProg.juzPages[String(j)] : [];
+            const cls = arr.length >= r.count ? "completed" : arr.length > 0 ? "in_progress" : "";
+            const selCls = j === selectedJuz ? "selected" : "";
+            tiles.push(`<button type="button" class="juz-tile ${cls} ${selCls}" data-stu-juz="${j}"><span>J${j}</span><small>${arr.length}/${r.count}</small></button>`);
+          }
+          const selRange = SYL.getJuzPageRange(selectedJuz);
+          const selDone = new Set(Array.isArray(masterProg.juzPages[String(selectedJuz)]) ? masterProg.juzPages[String(selectedJuz)] : []);
+          const pageCells = [];
+          for (let p = selRange.start; p <= selRange.end; p++) {
+            pageCells.push(`<div class="page-tile ${selDone.has(p) ? "done" : ""}" title="Page ${p}">${p}</div>`);
+          }
+          trackerEl.innerHTML = `
+            <p class="muted" style="font-size:0.8rem;margin-bottom:8px;">Tap a Juz to view completed pages (604-page 15-line Madani Mushaf · View Only):</p>
+            <div class="juz-grid">${tiles.join("")}</div>
+            <div class="cal-legend" style="margin-top:8px;">
+              <span><i class="cal-dot" style="background:#12a5a5;"></i> Completed</span>
+              <span><i class="cal-dot" style="background:#c99738;"></i> In Progress</span>
+              <span><i class="cal-dot" style="background:#dce6e8;"></i> Upcoming</span>
+            </div>
+            <div class="juz-pages-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:0.9rem;">Juz ${selectedJuz} (Pages ${selRange.start}–${selRange.end})</strong>
+                <span class="status-badge">${selDone.size} / ${selRange.count} Pages</span>
+              </div>
+              <div class="pages-grid">${pageCells.join("")}</div>
+            </div>
+          `;
+          trackerEl.querySelectorAll("[data-stu-juz]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              selectedJuz = Number(btn.dataset.stuJuz);
+              renderStudentJuzChart();
+            });
+          });
+        }
+        renderStudentJuzChart();
+      } else if (stats.type === "key_surah") {
+        const cardsHtml = sylCfg.keySurahs.map((s) => {
+          const maxA = Number(s.ayahs) || 1;
+          const doneA = Math.min(maxA, Math.max(0, Number(masterProg.keySurahAyahs[String(s.id)] || 0)));
+          const sPct = Math.round((doneA / maxA) * 100);
+          const stateCls = doneA >= maxA ? "done" : doneA > 0 ? "partial" : "";
+          return `
+            <div class="surah-task-card ${stateCls}">
+              <div class="surah-task-top">
+                <strong style="font-size:0.86rem;">${s.id}. ${SYL.escapeHtml(s.name)}</strong>
+                <span class="surah-ar" dir="rtl" lang="ar">${SYL.escapeHtml(s.arabic)}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;color:var(--muted);font-weight:700;">
+                <span>${doneA} / ${maxA} Ayahs</span>
+                <span>${doneA >= maxA ? "✓ Completed" : `${sPct}%`}</span>
+              </div>
+              <div class="surah-mini-bar"><div class="surah-mini-fill" style="width:${sPct}%;"></div></div>
+            </div>
+          `;
+        }).join("");
+        trackerEl.innerHTML = `<div class="surah-task-grid">${cardsHtml}</div>`;
+      } else {
+        const lessons = stats.type === "tajweed" ? sylCfg.tajweedTopics : sylCfg.readingLessons;
+        const rowsHtml = lessons.map((title, idx) => {
+          const st = masterProg.lessonStatus[String(idx)] || "not_started";
+          const label = st === "completed" ? "✓ Done" : st === "in_progress" ? "In Progress" : "Upcoming";
+          return `
+            <div class="syllabus-item ${st}">
+              <strong style="font-size:0.86rem;">${SYL.escapeHtml(title)}</strong>
+              <span class="syllabus-pill">${label}</span>
+            </div>
+          `;
+        }).join("");
+        trackerEl.innerHTML = `<div class="syllabus-list">${rowsHtml}</div>`;
+      }
+
+      let allHifz = [];
+      try { allHifz = JSON.parse(localStorage.getItem("tuba_hifz_logs") || "[]"); } catch {}
+      const myHifz = allHifz
+        .filter((h) => (h.studentCode || "").toUpperCase() === (student.studentCode || "").toUpperCase())
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+      const hList = document.getElementById("stuHifzList");
+      const hEmpty = document.getElementById("stuHifzEmpty");
+      hList.innerHTML = "";
+      hEmpty.hidden = myHifz.length > 0;
+      myHifz.slice(0, 10).forEach((h) => {
+        const item = document.createElement("div");
+        item.style.cssText = "padding:12px;border-radius:12px;background:#f4f8f8;border:1px solid #e2e8ec;display:grid;gap:6px;font-size:0.86rem;";
+        item.innerHTML = isMem
+          ? `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>${h.date} ${h.surah ? `· ${h.surah}` : ""}</strong>
+              <span class="status-badge">${h.grade || "Good"}</span>
+            </div>
+            <div class="hifz-row-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;color:#52606d;">
+              <div><strong>Sabaq:</strong> ${h.sabaq || "-"}</div>
+              <div><strong>Thakrar:</strong> ${h.thakrar || "-"}</div>
+              <div><strong>Muraja'ah:</strong> ${h.murajaah || "-"}</div>
+            </div>
+          `
+          : `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>${h.date} ${h.surah ? `· ${h.surah}` : ""}</strong>
+              <span class="status-badge">${h.grade || "Good"}</span>
+            </div>
+            ${h.sabaq ? `<div style="color:#52606d;"><strong>Note:</strong> ${h.sabaq}</div>` : ""}
+          `;
+        hList.appendChild(item);
+      });
+
+      const quizWrap = document.getElementById("stuQuizWrap");
+      const quizBadge = document.getElementById("stuQuizBadge");
+      let allQuizzes = [];
+      let allQuizResults = [];
+      try { allQuizzes = JSON.parse(localStorage.getItem("tuba_quizzes") || "[]"); } catch {}
+      try { allQuizResults = JSON.parse(localStorage.getItem("tuba_quiz_results") || "[]"); } catch {}
+
+      const myQuizzes = allQuizzes
+        .filter((q) => (q.studentCode || "").toUpperCase() === (student.studentCode || "").toUpperCase() && q.published === true && Array.isArray(q.questions) && q.questions.length > 0)
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+      if (myQuizzes.length === 0) {
+        quizBadge.textContent = "No Task";
+        quizWrap.innerHTML = `<p class="muted" style="text-align:center;font-size:0.88rem;padding:8px 0;">No quiz task assigned by your Usthadh yet.</p>`;
+      } else {
+        const latestQuiz = myQuizzes[0];
+        const existingRes = allQuizResults.find(
+          (r) => (r.studentCode || "").toUpperCase() === (student.studentCode || "").toUpperCase() && r.date === latestQuiz.date
+        );
+        quizBadge.textContent = existingRes
+          ? `Done: ${existingRes.score}/${existingRes.total}`
+          : `${latestQuiz.questions.length} Qs`;
+
+        function drawQuiz(resultObj) {
+          quizWrap.innerHTML = `
+            <div style="font-size:0.84rem;color:var(--muted);">
+              <strong>Quiz Date:</strong> ${latestQuiz.date} · ${latestQuiz.questions.length} Question${latestQuiz.questions.length === 1 ? "" : "s"}
+            </div>
+            <form id="stuQuizForm" style="display:grid;gap:12px;">
+              ${latestQuiz.questions
+                .map((q, qi) => {
+                  const chosen = resultObj ? resultObj.answers[qi] : -1;
+                  const isCorrect = resultObj && chosen === q.correct;
+                  return `
+                    <div style="padding:12px;border-radius:12px;background:#f4f8f8;border:1px solid ${resultObj ? (isCorrect ? "#9be0e0" : "#f3b8b8") : "#e2e8ec"};display:grid;gap:6px;">
+                      <strong style="font-size:0.92rem;">Q${qi + 1}. ${q.q}</strong>
+                      ${q.options
+                        .map(
+                          (opt, oi) => `
+                            <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;cursor:${resultObj ? "default" : "pointer"};">
+                              <input type="radio" name="quiz_q_${qi}" value="${oi}" ${chosen === oi ? "checked" : ""} ${resultObj ? "disabled" : ""} style="width:auto;margin:0;" />
+                              <span>${opt}</span>
+                            </label>
+                          `
+                        )
+                        .join("")}
+                      ${resultObj ? `<div style="font-size:0.8rem;font-weight:700;color:${isCorrect ? "#0c7e7e" : "#d64545"};">${isCorrect ? "✓ Correct!" : `✗ Correct answer: ${q.options[q.correct]}`}</div>` : ""}
+                    </div>
+                  `;
+                })
+                .join("")}
+              ${
+                resultObj
+                  ? `<div style="text-align:center;font-weight:800;font-size:1.08rem;color:#0b6e6e;padding:12px;border-radius:14px;background:linear-gradient(135deg,#e6f7f7,#fff7d6);border:1.5px solid #e9d18e;">${resultObj.score >= Math.ceil(resultObj.total * 0.5) ? "MashaAllah! Great Job! 🎉" : "Good Try! Keep Learning!"}<div style="font-size:0.95rem;margin-top:4px;">Your Score: ${resultObj.score} / ${resultObj.total}</div></div>`
+                  : `<button type="submit" class="btn btn-primary btn-block">Submit Quiz</button>`
+              }
+            </form>
+          `;
+
+          const form = document.getElementById("stuQuizForm");
+          if (form && !resultObj) {
+            form.addEventListener("submit", (e) => {
+              e.preventDefault();
+              let score = 0;
+              const answers = [];
+              for (let i = 0; i < latestQuiz.questions.length; i++) {
+                const picked = form.querySelector(`input[name="quiz_q_${i}"]:checked`);
+                if (!picked) {
+                  alert(`Please answer Question ${i + 1}.`);
+                  return;
+                }
+                const val = Number(picked.value);
+                answers.push(val);
+                if (val === latestQuiz.questions[i].correct) score += 1;
+              }
+              const newResult = {
+                studentCode: student.studentCode,
+                date: latestQuiz.date,
+                answers,
+                score,
+                total: latestQuiz.questions.length,
+                submittedAt: new Date().toISOString()
+              };
+              const list = (() => {
+                try { return JSON.parse(localStorage.getItem("tuba_quiz_results") || "[]"); } catch { return []; }
+              })();
+              list.push(newResult);
+              localStorage.setItem("tuba_quiz_results", JSON.stringify(list));
+              if (window.TUBA_DB && typeof window.TUBA_DB.pushQuizResult === "function") {
+                window.TUBA_DB.pushQuizResult(newResult);
+              }
+              quizBadge.textContent = `Done: ${score}/${newResult.total}`;
+              document.getElementById("quizNewBadge").hidden = true;
+              document.getElementById("stuQuizCard").classList.remove("card-priority");
+              if (score >= Math.ceil(newResult.total * 0.5)) {
+                launchConfetti();
+              }
+              drawQuiz(newResult);
+            });
+          }
+        }
+        drawQuiz(existingRes);
+      }
+
+      const container = document.getElementById("portalCardsContainer");
+      const meetCard = document.getElementById("liveClassCard");
+      const quizCard = document.getElementById("stuQuizCard");
+      const duaCard = document.getElementById("duaCard");
+      const msgCard = document.getElementById("dailyMsgCard");
+      const attendCard = document.getElementById("stuAttendCard");
+      const reportCard = document.getElementById("stuReportCard");
+      const meetNewBadge = document.getElementById("meetNewBadge");
+
+      if (reportCard && window.TUBA_REPORTS) {
+        const repWrap = document.getElementById("stuReportWrap");
+        const repBadge = document.getElementById("stuReportBadge");
+        const savedReps = window.TUBA_REPORTS.getStudentReports(student.studentCode);
+        let activeMonth = (savedReps[0] && savedReps[0].month) || window.TUBA_REPORTS.getCurrentMonth();
+
+        function drawStudentReport() {
+          const stats = window.TUBA_REPORTS.buildMonthlyStats(student, activeMonth);
+          const rep = window.TUBA_REPORTS.getReport(student.studentCode, activeMonth);
+          repBadge.textContent = rep ? (rep.accuracy || "Ready") : stats.monthLabel;
+          const acc = rep ? (rep.accuracy || "Good") : "Good";
+          const accStyle = acc === "Excellent"
+            ? "background:#e6f7ef;color:#0e7a4d;"
+            : acc === "Needs Practice"
+              ? "background:#fdecec;color:#c93b3b;"
+              : "background:#e6f7f7;color:#0c7e7e;";
+
+          repWrap.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:0.94rem;">${stats.monthLabel}</strong>
+              <input type="month" id="stuReportMonth" value="${activeMonth}" style="width:auto;margin:0;padding:6px 10px;font-size:0.84rem;text-transform:none;letter-spacing:normal;font-weight:600;" />
+            </div>
+            <div class="details-grid attend-stats-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0;">
+              <div class="detail-item"><span>ATTENDANCE</span><strong>${stats.attendance.pct}%</strong></div>
+              <div class="detail-item"><span>PROGRESS</span><strong>${stats.syllabus.pct}%</strong></div>
+              <div class="detail-item"><span>QUIZ AVG</span><strong>${stats.quiz.count ? `${stats.quiz.avgPct}%` : "—"}</strong></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:0.86rem;">
+              <span style="font-weight:700;color:var(--muted);">Tajweed Accuracy</span>
+              <span style="padding:3px 11px;border-radius:999px;font-weight:800;font-size:0.8rem;${accStyle}">${acc}</span>
+            </div>
+            <div style="padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;gap:6px;font-size:0.86rem;">
+              <div><strong style="color:var(--teal-dark);display:block;font-size:0.74rem;text-transform:uppercase;">Next Month's Goal</strong>${rep && rep.nextGoal ? rep.nextGoal : "Continue consistent revision and recitation practice."}</div>
+              ${rep && rep.remark ? `<div style="padding-top:6px;border-top:1px dashed var(--line);"><strong style="color:var(--teal-dark);display:block;font-size:0.74rem;text-transform:uppercase;">Usthadh Remark</strong>${rep.remark}</div>` : ""}
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="stuDownloadReportBtn">Download Monthly Report (PNG)</button>
+          `;
+          document.getElementById("stuReportMonth").addEventListener("change", (ev) => {
+            activeMonth = ev.target.value || window.TUBA_REPORTS.getCurrentMonth();
+            drawStudentReport();
+          });
+          document.getElementById("stuDownloadReportBtn").addEventListener("click", () => {
+            window.TUBA_REPORTS.downloadReportCardPng(student, stats, rep || {});
+          });
+        }
+        drawStudentReport();
+      }
+      const quizNewBadge = document.getElementById("quizNewBadge");
+
+      const hasMeet = Boolean((student.meetLink || "").trim());
+      const latestQuizObj = myQuizzes.length > 0 ? myQuizzes[0] : null;
+      const latestQuizDone = latestQuizObj
+        ? allQuizResults.some((r) => (r.studentCode || "").toUpperCase() === (student.studentCode || "").toUpperCase() && r.date === latestQuizObj.date)
+        : false;
+      const hasPendingQuiz = Boolean(latestQuizObj && !latestQuizDone);
+
+      meetCard.classList.toggle("card-priority", hasMeet);
+      meetNewBadge.hidden = !hasMeet;
+      quizCard.classList.toggle("card-priority", hasPendingQuiz);
+      quizNewBadge.hidden = !hasPendingQuiz;
+
+      const priorityItems = [];
+      if (hasMeet) {
+        const meetTime = new Date(student.meetUpdatedAt || student.submittedAt || 0).getTime() || 1;
+        priorityItems.push({ el: meetCard, time: meetTime });
+      }
+      if (hasPendingQuiz) {
+        const quizTime = new Date(latestQuizObj.publishedAt || latestQuizObj.updatedAt || latestQuizObj.date || 0).getTime() || 1;
+        priorityItems.push({ el: quizCard, time: quizTime });
+      }
+      priorityItems.sort((a, b) => b.time - a.time);
+
+      const defaultOrder = [duaCard, msgCard, meetCard, quizCard, hifzCard, reportCard, attendCard];
+      const priorityEls = new Set(priorityItems.map((i) => i.el));
+      const finalOrder = [
+        ...priorityItems.map((i) => i.el),
+        ...defaultOrder.filter((el) => el && !priorityEls.has(el))
+      ];
+      finalOrder.forEach((el) => { if (el) container.appendChild(el); });
+    }
+
+    function downloadCard(data) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 720;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#f6fafa";
+      ctx.fillRect(0, 0, 1200, 720);
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#12a5a5";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.roundRect(40, 40, 1120, 640, 28);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#0f1720";
+      ctx.beginPath();
+      ctx.roundRect(40, 40, 1120, 150, [28, 28, 0, 0]);
+      ctx.fill();
+      ctx.fillStyle = "#12a5a5";
+      ctx.fillRect(40, 184, 1120, 8);
+      ctx.fillStyle = "#e6f7f7";
+      ctx.strokeStyle = "#12a5a5";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(800, 232, 310, 120, 18);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#0c7e7e";
+      ctx.font = "700 18px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("STUDENT CODE", 955, 272);
+      ctx.fillStyle = "#0f1720";
+      ctx.font = "800 40px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(data.studentCode, 955, 326);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#52606d";
+      ctx.font = "600 18px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("STUDENT NAME", 92, 266);
+      ctx.fillStyle = "#0f1720";
+      ctx.font = "800 38px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(data.studentName || "-", 92, 314);
+      const fields = [
+        ["COURSE", data.course || "-"],
+        ["AGE GROUP", data.ageGroup || "-"],
+        ["WEEKLY PLAN", data.plan || "-"],
+        ["COUNTRY", data.country || data.timezone || "-"],
+        ["PHONE / WHATSAPP", data.phone || "-"],
+        ["STATUS", data.status || "Pending"]
+      ];
+      fields.forEach(([label, val], i) => {
+        const x = 92 + (i % 2) * 520;
+        const y = 408 + Math.floor(i / 2) * 78;
+        ctx.fillStyle = "#52606d";
+        ctx.font = "700 15px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(label, x, y);
+        ctx.fillStyle = "#0f1720";
+        ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(String(val), x, y + 32);
+      });
+      function finishDownload() {
+        const link = document.createElement("a");
+        link.download = `${data.studentCode}-enrollment-card.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      }
+      const logo = new Image();
+      logo.onload = () => {
+        const maxW = 300;
+        const maxH = 82;
+        const scale = Math.min(maxW / logo.naturalWidth, maxH / logo.naturalHeight);
+        const w = logo.naturalWidth * scale;
+        const h = logo.naturalHeight * scale;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.roundRect(88, 72, w + 28, h + 18, 16);
+        ctx.fill();
+        ctx.drawImage(logo, 102, 81, w, h);
+        ctx.fillStyle = "#7ee8e8";
+        ctx.font = "700 22px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("ENROLLMENT CARD", 1110, 126);
+        ctx.textAlign = "left";
+        finishDownload();
+      };
+      logo.onerror = () => {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 44px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("TUBA", 92, 112);
+        ctx.fillStyle = "#7ee8e8";
+        ctx.font = "600 20px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("GLOBAL QURANIC INSTITUTE  ·  ENROLLMENT CARD", 92, 150);
+        finishDownload();
+      };
+      logo.src = "assets/logo.png";
+    }
+
+    function isStudentApproved(student) {
+      if (!student) return false;
+      const st = (student.status || "Pending").trim().toLowerCase();
+      const hasTutor = Boolean((student.assignedTutor || "").trim() || (student.assignedTutorCode || "").trim());
+      return hasTutor && (st === "enrolled" || st === "active");
+    }
+
+    function getPendingMessage(student) {
+      const st = (student.status || "Pending").trim();
+      const hasTutor = Boolean((student.assignedTutor || "").trim() || (student.assignedTutorCode || "").trim());
+      if (!hasTutor && st.toLowerCase() !== "enrolled" && st.toLowerCase() !== "active") {
+        return "⏳ Waiting for admin's confirmation. Your portal will open once an Usthadh is assigned and your status is marked as Enrolled.";
+      }
+      if (!hasTutor) {
+        return "⏳ Waiting for admin's confirmation. An Usthadh is being assigned to your account. Please check back soon.";
+      }
+      return `⏳ Waiting for admin's confirmation. Your enrollment status is currently "${st}".`;
+    }
+
+    function showPendingOnLogin(student) {
+      const errEl = document.getElementById("codeError");
+      const pendEl = document.getElementById("codePendingMsg");
+      errEl.hidden = true;
+      pendEl.textContent = getPendingMessage(student);
+      pendEl.hidden = false;
+    }
+
+    let pendingAuthStudent = null;
+
+    async function updateStudentRecord(studentCode, patch) {
+      const norm = (studentCode || "").trim().toUpperCase();
+      try {
+        const list = JSON.parse(localStorage.getItem(ADMISSIONS_KEY) || "[]");
+        const idx = list.findIndex((s) => (s.studentCode || "").toUpperCase() === norm);
+        if (idx >= 0) {
+          list[idx] = { ...list[idx], ...patch };
+          localStorage.setItem(ADMISSIONS_KEY, JSON.stringify(list));
+          if (window.TUBA_DB && typeof window.TUBA_DB.pushAdmission === "function") {
+            await window.TUBA_DB.pushAdmission(list[idx]);
+          }
+          return list[idx];
+        }
+      } catch (err) {
+        console.error("updateStudentRecord error:", err);
+      }
+      return null;
+    }
+
+    function resetStudentLoginForms() {
+      pendingAuthStudent = null;
+      document.getElementById("codeForm").hidden = false;
+      document.getElementById("createPwForm").hidden = true;
+      document.getElementById("enterPwForm").hidden = true;
+      document.getElementById("createPwError").hidden = true;
+      document.getElementById("enterPwError").hidden = true;
+      document.getElementById("loginSubtitle").textContent =
+        "Enter your special Student Code (from your enrollment card) to access your page.";
+    }
+
+    document.getElementById("createPwBackBtn").addEventListener("click", resetStudentLoginForms);
+    document.getElementById("enterPwBackBtn").addEventListener("click", resetStudentLoginForms);
+
+    document.getElementById("codeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("studentCodeInput").value;
+      const errEl = document.getElementById("codeError");
+      const pendEl = document.getElementById("codePendingMsg");
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+
+     // ആദ്യം Supabase-ൽ നിന്ന് എല്ലാ പുതിയ ഡാറ്റയും sync ചെയ്യുക
+      if (window.TUBA_DB) {
+        const oldText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Checking...";
+        if (typeof window.TUBA_DB.syncAllDataToLocal === "function") {
+          await window.TUBA_DB.syncAllDataToLocal();
+        } else {
+          if (typeof window.TUBA_DB.syncAdmissionsToLocal === "function") {
+            await window.TUBA_DB.syncAdmissionsToLocal();
+          }
+          if (typeof window.TUBA_DB.syncQuizzesToLocal === "function") {
+            await window.TUBA_DB.syncQuizzesToLocal();
+          }
+        }
+        submitBtn.disabled = false;
+        submitBtn.textContent = oldText;
+      }
+
+      const found = findStudent(input);
+      if (!found) {
+        pendEl.hidden = true;
+        errEl.hidden = false;
+        return;
+      }
+      if (!isStudentApproved(found)) {
+        showPendingOnLogin(found);
+        return;
+      }
+      errEl.hidden = true;
+      pendEl.hidden = true;
+      pendingAuthStudent = found;
+      document.getElementById("codeForm").hidden = true;
+
+      if (window.TUBA_AUTH.hasPassword(found)) {
+        document.getElementById("enterPwStuName").textContent = found.studentName || "Student";
+        document.getElementById("enterPwStuCode").textContent = found.studentCode;
+        document.getElementById("enterStuPw").value = "";
+        document.getElementById("enterPwError").hidden = true;
+        document.getElementById("enterPwForm").hidden = false;
+        document.getElementById("loginSubtitle").textContent = "Enter your password to open your portal.";
+      } else {
+        document.getElementById("createPwStuName").textContent = found.studentName || "Student";
+        document.getElementById("newStuPw").value = "";
+        document.getElementById("confirmStuPw").value = "";
+        document.getElementById("createPwError").hidden = true;
+        document.getElementById("createPwForm").hidden = false;
+        document.getElementById("loginSubtitle").textContent = "First-time login: create your own password.";
+      }
+    });
+
+    document.getElementById("createPwForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingAuthStudent) return;
+      const pw = document.getElementById("newStuPw").value;
+      const confirmPw = document.getElementById("confirmStuPw").value;
+      const errEl = document.getElementById("createPwError");
+      const err = window.TUBA_AUTH.validateNewPassword(pw, confirmPw);
+      if (err) {
+        errEl.textContent = err;
+        errEl.hidden = false;
+        return;
+      }
+      errEl.hidden = true;
+      const btn = e.target.querySelector('button[type="submit"]');
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      const pwRec = await window.TUBA_AUTH.createPasswordRecord(pw);
+      const updated = (await updateStudentRecord(pendingAuthStudent.studentCode, pwRec)) || { ...pendingAuthStudent, ...pwRec };
+      btn.disabled = false;
+      btn.textContent = oldText;
+      resetStudentLoginForms();
+      showStudent(updated);
+    });
+
+    document.getElementById("enterPwForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingAuthStudent) return;
+      const pw = document.getElementById("enterStuPw").value;
+      const ok = await window.TUBA_AUTH.verifyPasswordRecord(pendingAuthStudent, pw);
+      const errEl = document.getElementById("enterPwError");
+      if (!ok) {
+        errEl.hidden = false;
+        return;
+      }
+      errEl.hidden = true;
+      const stu = pendingAuthStudent;
+      resetStudentLoginForms();
+      showStudent(stu);
+    });
+
+    document.getElementById("changeStuPwForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentStudent) return;
+      const cur = document.getElementById("curStuPwChange").value;
+      const nw = document.getElementById("newStuPwChange").value;
+      const cf = document.getElementById("confirmStuPwChange").value;
+      const msgEl = document.getElementById("changeStuPwMsg");
+      const ok = await window.TUBA_AUTH.verifyPasswordRecord(currentStudent, cur);
+      if (!ok) {
+        msgEl.style.color = "#d64545";
+        msgEl.textContent = "Current password is incorrect.";
+        msgEl.hidden = false;
+        return;
+      }
+      const err = window.TUBA_AUTH.validateNewPassword(nw, cf);
+      if (err) {
+        msgEl.style.color = "#d64545";
+        msgEl.textContent = err;
+        msgEl.hidden = false;
+        return;
+      }
+      const btn = e.target.querySelector('button[type="submit"]');
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Updating...";
+      const pwRec = await window.TUBA_AUTH.createPasswordRecord(nw);
+      currentStudent = (await updateStudentRecord(currentStudent.studentCode, pwRec)) || { ...currentStudent, ...pwRec };
+      btn.disabled = false;
+      btn.textContent = oldText;
+      document.getElementById("changeStuPwForm").reset();
+      msgEl.style.color = "#0c7e7e";
+      msgEl.textContent = "Password updated successfully!";
+      msgEl.hidden = false;
+    });
+
+    document.getElementById("duaCheckBtn").addEventListener("click", () => {
+      if (!currentStudent) return;
+      const today = getLocalTodayISO();
+      let logs = [];
+      try { logs = JSON.parse(localStorage.getItem(DUA_LOG_KEY) || "[]"); } catch {}
+      const alreadyDone = logs.some((d) => d.studentCode === currentStudent.studentCode && d.date === today);
+      if (alreadyDone) return;
+      const duaEntry = { studentCode: currentStudent.studentCode, date: today, checkedAt: new Date().toISOString() };
+      logs.push(duaEntry);
+      localStorage.setItem(DUA_LOG_KEY, JSON.stringify(logs));
+      if (window.TUBA_DB && typeof window.TUBA_DB.pushDuaLog === "function") {
+        window.TUBA_DB.pushDuaLog(duaEntry);
+      }
+      updateDuaButton(currentStudent.studentCode);
+    });
+
+    document.getElementById("toggleProgressBtn").addEventListener("click", () => {
+      const body = document.getElementById("stuProgressBody");
+      const btn = document.getElementById("toggleProgressBtn");
+      const isHidden = body.hidden;
+      body.hidden = !isHidden;
+      btn.textContent = isHidden ? "Hide My Learning Progress ▴" : "Show My Learning Progress ▾";
+    });
+
+    document.getElementById("toggleLogsBtn").addEventListener("click", () => {
+      const wrap = document.getElementById("stuLogsWrap");
+      const btn = document.getElementById("toggleLogsBtn");
+      const isHidden = wrap.hidden;
+      wrap.hidden = !isHidden;
+      btn.textContent = isHidden ? "Hide Daily Lesson History ▴" : "Show Daily Lesson History ▾";
+    });
+
+    document.getElementById("toggleQuizBtn").addEventListener("click", () => {
+      const wrap = document.getElementById("stuQuizWrap");
+      const btn = document.getElementById("toggleQuizBtn");
+      const isHidden = wrap.hidden;
+      wrap.hidden = !isHidden;
+      btn.textContent = isHidden ? "Hide Daily Quiz / Task ▴" : "Show Daily Quiz / Task ▾";
+    });
+
+    document.getElementById("toggleReportBtn").addEventListener("click", () => {
+      const wrap = document.getElementById("stuReportWrap");
+      const btn = document.getElementById("toggleReportBtn");
+      const isHidden = wrap.hidden;
+      wrap.hidden = !isHidden;
+      btn.textContent = isHidden ? "Hide Monthly Progress Report ▴" : "Show Monthly Progress Report ▾";
+    });
+
+    document.getElementById("toggleAttendBtn").addEventListener("click", () => {
+      const wrap = document.getElementById("stuAttendWrap");
+      const btn = document.getElementById("toggleAttendBtn");
+      const isHidden = wrap.hidden;
+      wrap.hidden = !isHidden;
+      btn.textContent = isHidden ? "Hide My Attendance (Hajar) ▴" : "Show My Attendance (Hajar) ▾";
+    });
+
+    document.getElementById("stuDownloadBtn").addEventListener("click", () => {
+      if (currentStudent) downloadCard(currentStudent);
+    });
+
+    function logoutStudent() {
+      localStorage.removeItem(SESSION_KEY);
+      document.body.classList.remove("theme-kids");
+      document.getElementById("portalView").hidden = true;
+      document.getElementById("loginView").hidden = false;
+      document.getElementById("settingsEnrollSection").hidden = true;
+      document.getElementById("settingsGuestMsg").hidden = false;
+      document.getElementById("settingsModal").hidden = true;
+      document.getElementById("studentCodeInput").value = "";
+      document.getElementById("changeStuPwForm")?.reset();
+      const msgEl = document.getElementById("changeStuPwMsg");
+      if (msgEl) msgEl.hidden = true;
+      resetStudentLoginForms();
+    }
+
+    document.getElementById("stuLogoutBtn").addEventListener("click", logoutStudent);
+    document.getElementById("stuTopLogoutBtn").addEventListener("click", logoutStudent);
+
+    const savedCode = localStorage.getItem(SESSION_KEY);
+    if (savedCode) {
+      const s = findStudent(savedCode);
+      if (s && isStudentApproved(s)) {
+        showStudent(s);
+      } else if (s) {
+        localStorage.removeItem(SESSION_KEY);
+        document.getElementById("studentCodeInput").value = s.studentCode || "";
+        showPendingOnLogin(s);
+      } else {
+        localStorage.removeItem(SESSION_KEY);
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installAppBtn");
+    const topInstallBtn = document.getElementById("topInstallBtn");
+    const topSettingsBtn = document.getElementById("topSettingsBtn");
+    const installHint = document.getElementById("installHint");
+    const settingsModal = document.getElementById("settingsModal");
+
+    function applyInstalledHeaderState() {
+      if (installBtn) installBtn.hidden = true;
+      if (topInstallBtn) topInstallBtn.hidden = true;
+      if (installHint) installHint.hidden = true;
+      if (topSettingsBtn) topSettingsBtn.hidden = false;
+    }
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+    if (isStandalone) applyInstalledHeaderState();
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      applyInstalledHeaderState();
+    });
+
+    async function handleInstallClick() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          applyInstalledHeaderState();
+        }
+        deferredPrompt = null;
+      } else {
+        installHint.hidden = false;
+        if (document.getElementById("loginView").hidden) {
+          alert("On iPhone: tap Share → Add to Home Screen. On Android: tap browser menu → Install App.");
+        }
+      }
+    }
+
+    installBtn.addEventListener("click", handleInstallClick);
+    topInstallBtn.addEventListener("click", handleInstallClick);
+
+    topSettingsBtn.addEventListener("click", () => { settingsModal.hidden = false; });
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => { settingsModal.hidden = true; });
+    settingsModal.addEventListener("click", (e) => { if (e.target === settingsModal) settingsModal.hidden = true; });
+  </script>
+</body>
+</html>
